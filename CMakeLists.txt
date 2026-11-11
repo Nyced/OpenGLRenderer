@@ -23,3 +23,11 @@ target_include_directories(OGLR PUBLIC OGLR/include)
 
 target_link_libraries(OGLR PRIVATE OpenGL::GL)
 target_link_libraries(OGLR PRIVATE glad)
+
+
+# ------ General Sandbox ------
+# Literally just an executable to create Renderer instance 
+# and run some arbitrary whatever code i need to see that it works
+add_executable(generalSandbox sandbox/generalOGLRSandbox/main.cpp)
+
+target_link_libraries(generalSandbox PRIVATE OGLR)
