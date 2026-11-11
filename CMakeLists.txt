@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.3.1)
-project(OGLR VERSION 0.0.0 LANGUAGES CXX)
+project(OGLR VERSION 0.0.0 LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,6 +9,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(OpenGL REQUIRED)
 
 
+# ------ glad. OpenGL functions loader ------
+# C/C++, OpenGL, gl 4.6, core 
+add_library(glad external/glad/src/glad.c)
+
+target_include_directories(glad PUBLIC external/glad/include)
+
 
 # ------ OGLR. Main renderer library ------
 add_library(OGLR OGLR/rendererEngine.cpp)
@@ -16,3 +22,4 @@ add_library(OGLR OGLR/rendererEngine.cpp)
 target_include_directories(OGLR PUBLIC OGLR/include)
 
 target_link_libraries(OGLR PRIVATE OpenGL::GL)
+target_link_libraries(OGLR PRIVATE glad)
