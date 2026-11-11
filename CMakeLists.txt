@@ -7,3 +7,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # OpenGL package. Library is "GL"
 find_package(OpenGL REQUIRED)
+
+add_library(OGLR OGLR/rendererEngine.cpp)
+target_include_directories(OGLR PUBLIC OGLR/include)
