@@ -7,3 +7,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # OpenGL package. Library is "GL"
 find_package(OpenGL REQUIRED)
+
+
+
+
+# ------ My GLFW based window library ------
+find_package(glfw3 3.3 REQUIRED)
+
+add_library(GLFWWindow window/GLFWWindow.cpp)
+
+target_include_directories(GLFWWindow PUBLIC window/include)
+
+target_link_libraries(GLFWWindow glfw)
+
