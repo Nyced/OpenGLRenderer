@@ -18,5 +18,4 @@ add_library(GLFWWindow window/GLFWWindow.cpp)
 
 target_include_directories(GLFWWindow PUBLIC window/include)
 
-target_link_libraries(GLFWWindow glfw)
-
+target_link_libraries(GLFWWindow PRIVATE glfw)
