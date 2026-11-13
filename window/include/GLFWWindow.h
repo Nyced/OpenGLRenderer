@@ -25,6 +25,11 @@ public:
 private:
 	void initGlfw(CreateWindowInfo createInfo);
 
+	[[nodiscard("This function does not set the m_window member variable itself.")]]
+	GLFWwindow* createGlfwWindow(CreateWindowInfo createInfo);
+
+	GLFWwindow* setWindow(GLFWwindow* window);
+
 	GLFWwindow* m_window = nullptr;
 };
 
