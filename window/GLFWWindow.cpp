@@ -1,25 +1,31 @@
 #include "GLFWWindow.h"
 
-namespace OGLR {
-// Some default window settings
-// TODO Make settings into parameters instead of global constants
-// Probably using CreateWindowInfo struct is good idea
 
-constexpr int WINDOW_CONTEXT_VERSION_MAJOR{ 3 };
-constexpr int WINDOW_CONTEXT_VERSION_MINOR{ 3 };
-constexpr int WINDOW_OPENGL_PROFILE{ GLFW_OPENGL_CORE_PROFILE };
+namespace OGLR {
+
 
 Window::Window()
+	: Window(CreateWindowInfo{
+	.contextVersionMajor = 3,
+	.contextVersionMinor = 3,
+	.openGLProfile = GLFW_OPENGL_CORE_PROFILE,
+	.width = 800,
+	.height = 600,
+	.title = "window"
+		})
+{ }
+
+Window::Window(CreateWindowInfo createInfo)
 {
-	initGlfw(WINDOW_CONTEXT_VERSION_MAJOR, WINDOW_CONTEXT_VERSION_MINOR, WINDOW_OPENGL_PROFILE);
+	initGlfw(createInfo);
 }
 
-void Window::initGlfw(int versionMajor, int versionMinor, int openGLProfile)
+void Window::initGlfw(CreateWindowInfo createInfo)
 {
 	glfwInit();
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, versionMajor);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, versionMinor);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, openGLProfile);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, createInfo.contextVersionMajor);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, createInfo.contextVersionMinor);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, createInfo.openGLProfile);
 }
 
 }
