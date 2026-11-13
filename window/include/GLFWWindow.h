@@ -10,6 +10,8 @@ public:
 	Window();
 
 private:
+	void initGlfw(int versionMajor, int versionMinor, int openGLProfile);
+
 	GLFWwindow* m_window = nullptr;
 };
 
