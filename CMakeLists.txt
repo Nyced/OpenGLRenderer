@@ -35,6 +35,7 @@ target_include_directories(OGLR PUBLIC OGLR/include)
 
 target_link_libraries(OGLR PUBLIC OpenGL::GL)
 target_link_libraries(OGLR PUBLIC glad)
+target_link_libraries(OGLR PUBLIC GLFWWindow)
 
 
 # ------ General Sandbox ------
