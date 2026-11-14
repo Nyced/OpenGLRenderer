@@ -16,4 +16,9 @@ bool Renderer::initGlad()
 	return true;
 }
 
+void Renderer::setViewportDimensions(int width, int height)
+{
+	glViewport(0, 0, width, height);
+}
+
 } // namespace OGLR
