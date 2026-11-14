@@ -21,8 +21,8 @@ add_library(OGLR OGLR/rendererEngine.cpp)
 
 target_include_directories(OGLR PUBLIC OGLR/include)
 
-target_link_libraries(OGLR PRIVATE OpenGL::GL)
-target_link_libraries(OGLR PRIVATE glad)
+target_link_libraries(OGLR PUBLIC OpenGL::GL)
+target_link_libraries(OGLR PUBLIC glad)
 
 
 # ------ General Sandbox ------
@@ -31,3 +31,4 @@ target_link_libraries(OGLR PRIVATE glad)
 add_executable(generalSandbox sandbox/generalOGLRSandbox/main.cpp)
 
 target_link_libraries(generalSandbox PRIVATE OGLR)
+target_link_libraries(generalSandbox PRIVATE GLFWWindow)
