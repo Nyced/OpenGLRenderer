@@ -8,4 +8,12 @@ Renderer::Renderer()
 
 }
 
+bool Renderer::initGlad()
+{
+	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+		return false;
+
+	return true;
 }
+
+} // namespace OGLR

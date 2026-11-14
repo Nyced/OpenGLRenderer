@@ -10,6 +10,9 @@ public:
 	Renderer();
 
 private:
+	// returns true on successfull glad load and false on fail
+	bool initGlad();
+
 	OGLR::Window m_targerWindow{};
 };
 
