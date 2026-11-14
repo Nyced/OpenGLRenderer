@@ -3,7 +3,9 @@
 namespace OGLR {
 
 Renderer::Renderer()
+	:m_targerWindow()
 {
+
 }
 
 }
