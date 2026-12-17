@@ -26,4 +26,14 @@ void Renderer::setViewportDimensions(int width, int height)
 	glViewport(0, 0, width, height);
 }
 
+void Renderer::setWindowSizeCallback()
+{
+	m_targerWindow.setWindowSizeCallback(
+		[this](int width, int height)
+		{
+			this->setViewportDimensions(width, height);
+		}
+	);
+}
+
 } // namespace OGLR
