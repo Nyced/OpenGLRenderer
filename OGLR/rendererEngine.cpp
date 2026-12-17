@@ -1,5 +1,6 @@
 #include "rendererEngine.h"	
 #include <stdexcept>
+#include <iostream>
 
 namespace OGLR {
 
@@ -11,6 +12,7 @@ Renderer::Renderer(CreateRendererInfo createInfo)
 		throw std::runtime_error("Renderer failed to initialize glad");
 
 	setViewportDimensions(createInfo.createWindowInfo.width, createInfo.createWindowInfo.height);
+	setWindowSizeCallback();
 }
 
 OGLR::Window& Renderer::getWindow()
