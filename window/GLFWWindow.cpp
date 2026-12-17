@@ -23,6 +23,11 @@ Window::Window(CreateWindowInfo createInfo)
 	glfwSetWindowUserPointer(m_window, this);
 }
 
+Window::~Window()
+{
+	glfwTerminate();
+}
+
 void Window::setWindowSizeCallback(WindowSizeCallback callback)
 {
 	m_sizeCallback = std::move(callback);

@@ -23,6 +23,7 @@ class Window
 public:
 	Window();
 	Window(CreateWindowInfo createInfo);
+	~Window();
 
 	static void pollEvents();
 
