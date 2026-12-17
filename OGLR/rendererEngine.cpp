@@ -4,7 +4,7 @@
 namespace OGLR {
 
 Renderer::Renderer(CreateRendererInfo createInfo)
-	:m_targerWindow(createInfo.createWindowInfo)
+	:m_targetWindow(createInfo.createWindowInfo)
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
 	if (!initGlad())
@@ -28,7 +28,7 @@ void Renderer::setViewportDimensions(int width, int height)
 
 void Renderer::setWindowSizeCallback()
 {
-	m_targerWindow.setWindowSizeCallback(
+	m_targetWindow.setWindowSizeCallback(
 		[this](int width, int height)
 		{
 			this->setViewportDimensions(width, height);

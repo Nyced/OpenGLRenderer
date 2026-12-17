@@ -24,7 +24,7 @@ private:
 	void setViewportDimensions(int width, int height);
 	void setWindowSizeCallback();
 
-	OGLR::Window m_targerWindow{};
+	OGLR::Window m_targetWindow{};
 };
 
 } // namespace OGLR
