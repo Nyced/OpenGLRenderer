@@ -14,6 +14,8 @@ class Renderer
 public:
 	Renderer(CreateRendererInfo createInfo);
 
+	OGLR::Window& getWindow();
+
 private:
 	// returns true on successfull glad load and false on fail
 	bool initGlad();

@@ -13,6 +13,11 @@ Renderer::Renderer(CreateRendererInfo createInfo)
 	setViewportDimensions(createInfo.createWindowInfo.width, createInfo.createWindowInfo.height);
 }
 
+OGLR::Window& Renderer::getWindow()
+{
+	return m_targetWindow;
+}
+
 bool Renderer::initGlad()
 {
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
