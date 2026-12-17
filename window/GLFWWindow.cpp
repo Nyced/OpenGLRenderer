@@ -37,6 +37,21 @@ void Window::setWindowSizeCallback(WindowSizeCallback callback)
 	glfwSetFramebufferSizeCallback(m_window, callbackLambda);
 }
 
+bool Window::getShouldClose()
+{
+	return glfwWindowShouldClose(m_window);
+}
+
+void Window::swapBuffers()
+{
+	glfwSwapBuffers(m_window);
+}
+
+void Window::pollEvents()
+{
+	glfwPollEvents();
+}
+
 void Window::initGlfw(CreateWindowInfo createInfo)
 {
 	glfwInit();

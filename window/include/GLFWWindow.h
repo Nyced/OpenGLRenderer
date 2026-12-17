@@ -24,8 +24,11 @@ public:
 	Window();
 	Window(CreateWindowInfo createInfo);
 
+	static void pollEvents();
 
 	void setWindowSizeCallback(WindowSizeCallback callback);
+	bool getShouldClose();
+	void swapBuffers();
 
 private:
 	void initGlfw(CreateWindowInfo createInfo);
