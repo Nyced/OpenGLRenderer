@@ -2,8 +2,8 @@
 
 namespace OGLR {
 
-Renderer::Renderer()
-	:m_targerWindow()
+Renderer::Renderer(CreateRendererInfo createInfo)
+	:m_targerWindow(createInfo.createWindowInfo)
 {
 
 }

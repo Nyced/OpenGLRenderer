@@ -4,10 +4,15 @@
 
 namespace OGLR {
 
+struct CreateRendererInfo
+{
+	OGLR::CreateWindowInfo createWindowInfo{};
+};
+
 class Renderer
 {
 public:
-	Renderer();
+	Renderer(CreateRendererInfo createInfo);
 
 private:
 	// returns true on successfull glad load and false on fail
