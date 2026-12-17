@@ -1,11 +1,16 @@
 #include "rendererEngine.h"	
+#include <stdexcept>
 
 namespace OGLR {
 
 Renderer::Renderer(CreateRendererInfo createInfo)
 	:m_targerWindow(createInfo.createWindowInfo)
 {
+	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
+	if (!initGlad())
+		throw std::runtime_error("Renderer failed to initialize glad");
 
+	setViewportDimensions(createInfo.createWindowInfo.width, createInfo.createWindowInfo.height);
 }
 
 bool Renderer::initGlad()
