@@ -2,8 +2,10 @@
 
 #include <GLFW/glfw3.h>
 #include <string>
+#include <functional>
 
 namespace OGLR {
+using WindowSizeCallback = std::move_only_function<void(int width, int height)>;
 
 struct CreateWindowInfo
 {
@@ -21,6 +23,13 @@ class Window
 public:
 	Window();
 	Window(CreateWindowInfo createInfo);
+	~Window();
+
+	static void pollEvents();
+
+	void setWindowSizeCallback(WindowSizeCallback callback);
+	bool getShouldClose();
+	void swapBuffers();
 
 private:
 	void initGlfw(CreateWindowInfo createInfo);
@@ -31,6 +40,9 @@ private:
 	GLFWwindow* setWindow(GLFWwindow* window);
 
 	GLFWwindow* m_window = nullptr;
+
+
+	WindowSizeCallback m_sizeCallback{};
 };
 
 } // namespace OGLR

@@ -20,6 +20,41 @@ Window::Window(CreateWindowInfo createInfo)
 {
 	initGlfw(createInfo);
 	setWindow(createGlfwWindow(createInfo));
+	glfwSetWindowUserPointer(m_window, this);
+}
+
+Window::~Window()
+{
+	glfwTerminate();
+}
+
+void Window::setWindowSizeCallback(WindowSizeCallback callback)
+{
+	m_sizeCallback = std::move(callback);
+
+	// creating a stateless C compatible lambda. Really all this does is
+	// glfwWindow calls this OGLR::Window's member callable variable
+	auto callbackLambda = [](GLFWwindow* window, int width, int height) {
+		auto self = static_cast<Window*>(glfwGetWindowUserPointer(window));
+		if (self && self->m_sizeCallback)
+			self->m_sizeCallback(width, height);
+		};
+	glfwSetFramebufferSizeCallback(m_window, callbackLambda);
+}
+
+bool Window::getShouldClose()
+{
+	return glfwWindowShouldClose(m_window);
+}
+
+void Window::swapBuffers()
+{
+	glfwSwapBuffers(m_window);
+}
+
+void Window::pollEvents()
+{
+	glfwPollEvents();
 }
 
 void Window::initGlfw(CreateWindowInfo createInfo)
