@@ -8,7 +8,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # OpenGL package. Library is "GL"
 find_package(OpenGL REQUIRED)
 
-
+# GLM OpenGL Math package
+find_package(glm REQUIRED)
 
 
 # ------ My GLFW based window library ------
