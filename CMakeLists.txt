@@ -31,12 +31,14 @@ target_include_directories(glad PUBLIC external/glad/include)
 
 # ------ OGLR. Main renderer library ------
 add_library(OGLR OGLR/rendererEngine.cpp)
+target_sources(OGLR PRIVATE OGLR/mesh.cpp)
 
 target_include_directories(OGLR PUBLIC OGLR/include)
 
 target_link_libraries(OGLR PUBLIC OpenGL::GL)
 target_link_libraries(OGLR PUBLIC glad)
 target_link_libraries(OGLR PUBLIC GLFWWindow)
+target_link_libraries(OGLR PUBLIC glm::glm)
 
 
 # ------ General Sandbox ------
