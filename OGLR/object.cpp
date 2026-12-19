@@ -7,6 +7,11 @@ OGLR::Mesh::Mesh(std::vector<Vertex> vertices)
 	bufferVertexData(m_vertices, m_VBO);
 }
 
+unsigned int OGLR::Mesh::getVertexBufferID()
+{
+	return m_VBO;
+}
+
 unsigned int OGLR::Mesh::generateVertexBuffer()
 {
 	unsigned int VBO;

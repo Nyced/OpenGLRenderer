@@ -18,6 +18,7 @@ class Mesh
 {
 public:
 	Mesh(std::vector<Vertex> vertices);
+	unsigned int getVertexBufferID();
 
 private:
 	[[nodiscard("Function to generate buffer was called, but the ID of the buffer was not used")]]
