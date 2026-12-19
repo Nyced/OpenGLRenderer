@@ -3,8 +3,12 @@
 OGLR::Mesh::Mesh(std::vector<Vertex> vertices)
 	: m_vertices{vertices}
 {
+	m_VAO = generateVertexArray();
 	m_VBO = generateVertexBuffer();
+	bindVertexArray();
 	bufferVertexData(m_vertices, m_VBO);
+	OGLR::Vertex::setBufferAttrib(m_VBO);
+	bindVertexBuffer();
 }
 
 unsigned int OGLR::Mesh::getVertexBufferID()
@@ -12,11 +16,33 @@ unsigned int OGLR::Mesh::getVertexBufferID()
 	return m_VBO;
 }
 
+unsigned int OGLR::Mesh::getVertexArrayID()
+{
+	return m_VAO;
+}
+
+void OGLR::Mesh::bindVertexBuffer(int bufferType)
+{
+	glBindBuffer(bufferType, m_VBO);
+}
+
+void OGLR::Mesh::bindVertexArray()
+{
+	glad_glBindVertexArray(m_VAO);
+}
+
 unsigned int OGLR::Mesh::generateVertexBuffer()
 {
 	unsigned int VBO;
 	glGenBuffers(1, &VBO);
 	return VBO;
+}
+
+unsigned int OGLR::Mesh::generateVertexArray()
+{
+	unsigned int VAO;
+	glGenVertexArrays(1, &VAO);
+	return VAO;
 }
 
 void OGLR::Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO)
