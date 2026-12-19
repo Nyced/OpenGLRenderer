@@ -31,12 +31,28 @@ OGLR::Shader::Shader(std::filesystem::path path)
 
 unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& source) const
 {
-	unsigned int ID{ glCreateShader(GL_VERTEX_SHADER) };
+	unsigned int ID{ glCreateShader(type) };
 	const GLchar* srcC = source.c_str();
 
 	glShaderSource(ID, 1, &srcC, NULL);
 	glCompileShader(ID);
 
+	int success;
+	char infoLog[512];
+	glGetShaderiv(ID, GL_COMPILE_STATUS, &success);
+
+	if (!success)
+	{
+		glGetShaderInfoLog(ID, 512, NULL, infoLog);
+		glDeleteShader(ID);
+
+		std::string errorMessage{ std::format(
+			"Shader compilation failed\n"
+			"Type:\t{}\n"
+			"Error:\t{}\n"
+		, type, infoLog)};
+		throw std::runtime_error(errorMessage);
+	}
 	return ID;
 }
 
