@@ -16,6 +16,7 @@ private:
 	std::string m_data{};
 };
 
+// TODO prevent copying of shaders alltogether. Only moving. God i hate OpenGL and its IDs and states
 class Shader {
 public:
 	unsigned int getID() const;
