@@ -21,7 +21,8 @@ public:
 	unsigned int getID() const;
 protected:
 	Shader(std::filesystem::path path);
-	
+	~Shader();
+
 	[[nodiscard("Function to generate shader was called, but the ID of the shader was not used")]]
 	static unsigned int createCompiledShader(int type, const std::string& source);
 
@@ -48,7 +49,6 @@ private:
 class ShaderProgram {
 public:
 	ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
-	// TODO delete shader objects (and their contents properly!) after creating the shader program
 	unsigned int getID() const;
 private:
 	[[nodiscard("Function to generate shader program was called, but the ID of the shader program was not used")]]

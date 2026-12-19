@@ -29,6 +29,11 @@ OGLR::Shader::Shader(std::filesystem::path path)
 	:m_shaderCode{path}
 { }
 
+OGLR::Shader::~Shader()
+{
+	glDeleteShader(m_ID);
+}
+
 unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& source)
 {
 	unsigned int ID{ glCreateShader(type) };
