@@ -7,20 +7,41 @@
 namespace OGLR
 {
 
-class shaderFile {
+class ShaderFile {
 public:
-	shaderFile(std::filesystem::path path);
+	ShaderFile(std::filesystem::path path);
 	const std::string& getData() const;
 
 private:
 	std::string m_data{};
 };
 
-class vertexShader {
+class Shader {
+public:
+	unsigned int getID() const;
+protected:
+	Shader(std::filesystem::path path);
+	
+	[[nodiscard("Function to generate shader was called, but the ID of the shader was not used")]]
+	unsigned int createCompiledShader(int type) const;
+
+	ShaderFile m_shaderCode;
+	unsigned int m_ID{};
+};
+
+class VertexShader : public Shader {
+public:
+	VertexShader(std::filesystem::path path);
+
+private:
 
 };
 
-class fragmentShader {
+class FragmentShader : public Shader {
+public:
+	FragmentShader(std::filesystem::path path);
+
+private:
 
 };
 
