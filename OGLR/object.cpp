@@ -25,3 +25,14 @@ void OGLR::Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned 
 	// I would rather change global state to 0, in case i forget to set global state somewhere down the line
 	// it will break lodly rather than change stuff in unexpected ways
 }
+
+void OGLR::Vertex::setBufferAttrib(unsigned int VBO)
+{
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+	// pos
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
