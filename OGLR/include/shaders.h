@@ -48,6 +48,7 @@ private:
 class ShaderProgram {
 public:
 	ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
+	// TODO delete shader objects (and their contents properly!) after creating the shader program
 	unsigned int getID() const;
 private:
 	[[nodiscard("Function to generate shader program was called, but the ID of the shader program was not used")]]

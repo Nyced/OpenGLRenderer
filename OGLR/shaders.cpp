@@ -83,6 +83,8 @@ unsigned int OGLR::ShaderProgram::createCompiledProgram(const VertexShader& vert
 	glAttachShader(ID, vertexShader.getID());
 	glAttachShader(ID, fragmentShader.getID());
 	glLinkProgram(ID);
+	
+	// TODO add success check
 
 	return ID;
 }
