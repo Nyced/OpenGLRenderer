@@ -10,6 +10,17 @@ struct Vertex
 	// TODO add functions that would return the correct offset for each data inside Vertex
 	
 	static constexpr size_t sizeBytes() { return sizeof(Vertex); }
+
+	static void setBufferAttrib(unsigned int VBO)
+	{
+		glBindBuffer(GL_ARRAY_BUFFER, VBO);
+		
+		// pos
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
+		glEnableVertexAttribArray(0);
+
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+	}
 };
 
 class Mesh
