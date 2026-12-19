@@ -17,6 +17,12 @@ int main()
 
 	OGLR::Renderer renderer{ rendererCreateInfo };
 	OGLR::Window& window{ renderer.getWindow() };
+	OGLR::Mesh mesh{ {
+			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.0f, +0.5f, +0.0f}},
+	} };
+
 
 	while (!window.getShouldClose())
 	{
