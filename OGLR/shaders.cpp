@@ -29,7 +29,7 @@ OGLR::Shader::Shader(std::filesystem::path path)
 	:m_shaderCode{path}
 { }
 
-unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& source) const
+unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& source)
 {
 	unsigned int ID{ glCreateShader(type) };
 	const GLchar* srcC = source.c_str();
@@ -59,11 +59,11 @@ unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& sou
 OGLR::VertexShader::VertexShader(std::filesystem::path path)
 	: Shader{ path }
 {
-	m_ID = createCompiledShader(GL_VERTEX_SHADER, m_shaderCode.getData());
+	m_ID = OGLR::Shader::createCompiledShader(GL_VERTEX_SHADER, m_shaderCode.getData());
 }
 
 OGLR::FragmentShader::FragmentShader(std::filesystem::path path)
 	: Shader{ path }
 {
-	m_ID = createCompiledShader(GL_FRAGMENT_SHADER, m_shaderCode.getData());
+	m_ID = OGLR::Shader::createCompiledShader(GL_FRAGMENT_SHADER, m_shaderCode.getData());
 }

@@ -23,7 +23,7 @@ protected:
 	Shader(std::filesystem::path path);
 	
 	[[nodiscard("Function to generate shader was called, but the ID of the shader was not used")]]
-	unsigned int createCompiledShader(int type, const std::string& source) const;
+	static unsigned int createCompiledShader(int type, const std::string& source);
 
 	ShaderFile m_shaderCode;
 	unsigned int m_ID{};
