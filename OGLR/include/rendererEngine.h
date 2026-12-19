@@ -2,6 +2,7 @@
 #include "glad/glad.h"
 #include "GLFWWindow.h"
 #include "object.h"
+#include "shaders.h"
 
 namespace OGLR {
 
