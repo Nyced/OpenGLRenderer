@@ -45,4 +45,14 @@ private:
 
 };
 
+class ShaderProgram {
+public:
+	ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
+	unsigned int getID() const;
+private:
+	[[nodiscard("Function to generate shader program was called, but the ID of the shader program was not used")]]
+	static unsigned int createCompiledProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
+	unsigned int m_ID{};
+};
+
 }
