@@ -52,6 +52,11 @@ void Window::swapBuffers()
 	glfwSwapBuffers(m_window);
 }
 
+void Window::clear(GLbitfield mask)
+{
+	glClear(mask);
+}
+
 void Window::pollEvents()
 {
 	glfwPollEvents();

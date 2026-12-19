@@ -17,10 +17,57 @@ int main()
 
 	OGLR::Renderer renderer{ rendererCreateInfo };
 	OGLR::Window& window{ renderer.getWindow() };
+	
+	OGLR::Mesh mesh1{ {
+			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.0f, +0.5f, +0.0f}},
+	} };
 
+	OGLR::Mesh mesh2{ {
+			OGLR::Vertex{.position = {-0.5f, +0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.5f, +0.5f, +0.0f}},
+			OGLR::Vertex{.position = {+0.0f, -0.5f, +0.0f}},
+	} };
+
+	auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
+	auto vertexPath{ shadersPath / "basic.vert" };
+	auto fragmentPath{ shadersPath / "basic.frag" };
+	
+	OGLR::VertexShader vertexShader{ vertexPath };
+	OGLR::FragmentShader fragmentShader{ fragmentPath };
+
+	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
+
+	double pastTime{ glfwGetTime() };
+	double timeSinceSwitch{};
+	bool wrongTriangle{};
 	while (!window.getShouldClose())
 	{
+		double currentTime = glfwGetTime();
+		double dt = currentTime - pastTime;
+		timeSinceSwitch += dt;
+
+		if (timeSinceSwitch > 1)
+		{
+			timeSinceSwitch = 0;
+			wrongTriangle = !wrongTriangle;
+		}
+
+
+		if (wrongTriangle)
+			mesh2.bindVertexArray();
+		else
+			mesh1.bindVertexArray();
+		
+
+		OGLR::Window::clear();
+		glUseProgram(shaderProgram.getID());
+		glDrawArrays(GL_TRIANGLES, 0, 3);
 		window.swapBuffers();
 		OGLR::Window::pollEvents();
+
+		pastTime = currentTime;
+		
 	}
 }

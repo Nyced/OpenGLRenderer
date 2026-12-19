@@ -30,7 +30,8 @@ public:
 	void setWindowSizeCallback(WindowSizeCallback callback);
 	bool getShouldClose();
 	void swapBuffers();
-
+	static void clear(GLbitfield mask = GL_COLOR_BUFFER_BIT);
+	
 private:
 	void initGlfw(CreateWindowInfo createInfo);
 
