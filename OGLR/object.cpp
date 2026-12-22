@@ -7,7 +7,8 @@ Mesh::Mesh(std::vector<Vertex> vertices)
 	: m_vertices{vertices}
 {
 	m_VAO = generateVertexArray();
-	m_VBO = generateVertexBuffer();
+	m_VBO = generateBuffer();
+	m_EBO = generateBuffer();
 	bindVertexArray();
 	bufferVertexData(m_vertices, m_VBO);
 	Vertex::setBufferAttrib(m_VBO);
@@ -44,11 +45,11 @@ void Mesh::bindVertexArray()
 	glad_glBindVertexArray(getVertexArrayID());
 }
 
-unsigned int Mesh::generateVertexBuffer()
+unsigned int Mesh::generateBuffer()
 {
-	unsigned int VBO;
-	glGenBuffers(1, &VBO);
-	return VBO;
+	unsigned int BufferID;
+	glGenBuffers(1, &BufferID);
+	return BufferID;
 }
 
 unsigned int Mesh::generateVertexArray()

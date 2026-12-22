@@ -28,7 +28,7 @@ public:
 
 private:
 	[[nodiscard("Function to generate buffer was called, but the ID of the buffer was not used")]]
-	unsigned int generateVertexBuffer();
+	unsigned int generateBuffer();
 	[[nodiscard("Function to generate array was called, but the ID of the array was not used")]]
 	unsigned int generateVertexArray();
 	void bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO);
