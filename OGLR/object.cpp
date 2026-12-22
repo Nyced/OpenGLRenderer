@@ -27,7 +27,7 @@ unsigned int Mesh::getVertexArrayID()
 	return m_VAO;
 }
 
-unsigned int Mesh::getIndexArrayID()
+unsigned int Mesh::getIndexBufferID()
 {
 	return m_EBO;
 }
@@ -39,7 +39,7 @@ void Mesh::bindVertexBuffer()
 
 void Mesh::bindIndicesBuffer()
 {
-	glBindBuffer(GL_ARRAY_BUFFER, getIndexArrayID());
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, getIndexBufferID());
 }
 
 void Mesh::bindVertexArray()
@@ -68,6 +68,12 @@ void Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VB
 	// This can be done to each glBindBuffer call, so i wont repeat that everywehre
 	bindVertexBuffer();
 	glBufferData(GL_ARRAY_BUFFER, vertices.size() * Vertex::sizeBytes(), vertices.data(), GL_STATIC_DRAW);
+}
+
+void Mesh::bufferIndexData(const std::vector<int>& indices, unsigned int EBO)
+{
+	bindIndicesBuffer();
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(int), m_indices.data(), GL_STATIC_DRAW);
 }
 
 void Vertex::setBufferAttrib(unsigned int VBO)

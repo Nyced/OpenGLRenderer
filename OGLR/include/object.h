@@ -20,7 +20,7 @@ public:
 	Mesh(std::vector<Vertex> vertices);
 	unsigned int getVertexBufferID();
 	unsigned int getVertexArrayID();
-	unsigned int getIndexArrayID();
+	unsigned int getIndexBufferID();
 
 	void bindVertexArray();
 	void bindVertexBuffer();
