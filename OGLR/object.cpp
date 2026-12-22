@@ -45,32 +45,32 @@ Mesh::Mesh(std::vector<Vertex> vertices)
 	: Mesh(vertices, std::views::iota(0, static_cast<int>(vertices.size())) | std::ranges::to<std::vector>())
 { }
 
-unsigned int Mesh::getVertexBufferID()
+unsigned int Mesh::getVertexBufferID() const
 {
 	return m_VBO;
 }
 
-unsigned int Mesh::getVertexArrayID()
+unsigned int Mesh::getVertexArrayID() const
 {
 	return m_VAO;
 }
 
-unsigned int Mesh::getIndexBufferID()
+unsigned int Mesh::getIndexBufferID() const
 {
 	return m_EBO;
 }
 
-void Mesh::bindVertexBuffer()
+void Mesh::bindVertexBuffer() const
 {
 	glBindBuffer(GL_ARRAY_BUFFER, getVertexBufferID());
 }
 
-void Mesh::bindIndicesBuffer()
+void Mesh::bindIndicesBuffer() const
 {
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, getIndexBufferID());
 }
 
-void Mesh::bindVertexArray()
+void Mesh::bindVertexArray() const
 {
 	glad_glBindVertexArray(getVertexArrayID());
 }

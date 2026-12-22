@@ -19,13 +19,13 @@ class Mesh
 public:
 	Mesh(std::vector<Vertex> vertices, std::vector<int> indices);
 	Mesh(std::vector<Vertex> vertices);
-	unsigned int getVertexBufferID();
-	unsigned int getVertexArrayID();
-	unsigned int getIndexBufferID();
+	unsigned int getVertexBufferID() const;
+	unsigned int getVertexArrayID() const;
+	unsigned int getIndexBufferID() const;
 
-	void bindVertexArray();
-	void bindVertexBuffer();
-	void bindIndicesBuffer();
+	void bindVertexArray() const;
+	void bindVertexBuffer() const;
+	void bindIndicesBuffer() const;
 
 private:
 	[[nodiscard("Function to generate buffer was called, but the ID of the buffer was not used")]]
