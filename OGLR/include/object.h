@@ -23,6 +23,8 @@ public:
 	unsigned int getVertexArrayID() const;
 	unsigned int getIndexBufferID() const;
 
+	int getNumVertices() const;
+
 	void bindVertexArray() const;
 	void bindVertexBuffer() const;
 	void bindIndicesBuffer() const;

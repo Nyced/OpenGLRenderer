@@ -60,6 +60,11 @@ unsigned int Mesh::getIndexBufferID() const
 	return m_EBO;
 }
 
+int Mesh::getNumVertices() const
+{
+	return m_indices.size();
+}
+
 void Mesh::bindVertexBuffer() const
 {
 	glBindBuffer(GL_ARRAY_BUFFER, getVertexBufferID());
