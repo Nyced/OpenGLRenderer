@@ -12,12 +12,19 @@ int main()
 	};
 
 	OGLR::CreateRendererInfo rendererCreateInfo{
+		.viewportWidth = 800,
+		.viewportHeight = 600
+	};
+
+	OGLR::CreateEngineInfo engineCreateInfo{
+		.createRenderInfo = rendererCreateInfo,
 		.createWindowInfo = windowCreateInfo
 	};
 
-	OGLR::Renderer renderer{ rendererCreateInfo };
-	OGLR::Window& window{ renderer.getWindow() };
+	OGLR::Engine engine{ engineCreateInfo };
 	
+	auto& window{ engine.getWindow() };
+
 	OGLR::Mesh mesh1{ {
 			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
 			OGLR::Vertex{.position = {+0.5f, -0.5f, +0.0f}},
