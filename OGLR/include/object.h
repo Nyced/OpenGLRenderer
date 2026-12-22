@@ -32,8 +32,10 @@ private:
 	[[nodiscard("Function to generate array was called, but the ID of the array was not used")]]
 	unsigned int generateVertexArray();
 	void bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO);
+	void bufferIndexData(const std::vector<int>& indices, unsigned int EBO);
 
 	std::vector<Vertex> m_vertices{};
+	std::vector<int> m_indices{};
 	unsigned int m_VAO;
 	unsigned int m_VBO;
 	unsigned int m_EBO;
