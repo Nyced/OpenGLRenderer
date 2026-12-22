@@ -26,12 +26,12 @@ unsigned int Mesh::getVertexArrayID()
 
 void Mesh::bindVertexBuffer(int bufferType)
 {
-	glBindBuffer(bufferType, m_VBO);
+	glBindBuffer(bufferType, getVertexBufferID());
 }
 
 void Mesh::bindVertexArray()
 {
-	glad_glBindVertexArray(m_VAO);
+	glad_glBindVertexArray(getVertexArrayID());
 }
 
 unsigned int Mesh::generateVertexBuffer()
