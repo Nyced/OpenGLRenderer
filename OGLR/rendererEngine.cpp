@@ -68,6 +68,11 @@ Window& Engine::getWindow()
 	return m_targetWindow;
 }
 
+Renderer& Engine::getRenderer()
+{
+	return m_renderer;
+}
+
 
 
 } // namespace OGLR

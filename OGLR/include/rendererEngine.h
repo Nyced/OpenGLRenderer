@@ -42,6 +42,7 @@ public:
 	Engine(CreateEngineInfo createInfo);
 
 	Window& getWindow();
+	Renderer& getRenderer();
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;
