@@ -6,9 +6,14 @@
 
 namespace OGLR {
 
+// returns true on successfull glad load and false on fail
+bool initGlad();
+
 struct CreateRendererInfo
 {
-	CreateWindowInfo createWindowInfo{};
+	int viewportWidth{};
+	int viewportHeight{};
+	// TODO add shader info
 };
 
 class Renderer

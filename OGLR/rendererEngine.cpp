@@ -4,16 +4,13 @@
 
 namespace OGLR {
 
-Renderer::Renderer(CreateRendererInfo createInfo)
+bool initGlad()
 	:m_targetWindow(createInfo.createWindowInfo)
 {
-	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
-	if (!initGlad())
-		throw std::runtime_error("Renderer failed to initialize glad");
+	static bool gladInitialized{ false };
 
-	setViewportDimensions(createInfo.createWindowInfo.width, createInfo.createWindowInfo.height);
-	setWindowSizeCallback();
-}
+	if (gladInitialized)
+		return true;
 
 Window& Renderer::getWindow()
 {
@@ -25,6 +22,7 @@ bool Renderer::initGlad()
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 		return false;
 
+	gladInitialized = true;
 	return true;
 }
 
