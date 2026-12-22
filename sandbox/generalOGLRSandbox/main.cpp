@@ -24,6 +24,7 @@ int main()
 	OGLR::Engine engine{ engineCreateInfo };
 	
 	auto& window{ engine.getWindow() };
+	auto& renderer{ engine.getRenderer() };
 
 	OGLR::Mesh mesh1{ {
 			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
@@ -32,10 +33,14 @@ int main()
 	} };
 
 	OGLR::Mesh mesh2{ {
-			OGLR::Vertex{.position = {-0.5f, +0.5f, +0.0f}},
 			OGLR::Vertex{.position = {+0.5f, +0.5f, +0.0f}},
-			OGLR::Vertex{.position = {+0.0f, -0.5f, +0.0f}},
-	} };
+			OGLR::Vertex{.position = {+0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {-0.5f, +0.5f, +0.0f}},
+	},	{
+			0, 1, 3,
+			1, 2, 3
+	}};
 
 	auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
 	auto vertexPath{ shadersPath / "basic.vert" };
@@ -61,16 +66,14 @@ int main()
 			wrongTriangle = !wrongTriangle;
 		}
 
-
-		if (wrongTriangle)
-			mesh2.bindVertexArray();
-		else
-			mesh1.bindVertexArray();
-		
-
 		OGLR::Window::clear();
 		glUseProgram(shaderProgram.getID());
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+
+		if (wrongTriangle)
+			renderer.drawMesh(mesh2);
+		else
+			renderer.drawMesh(mesh1);
+
 		window.swapBuffers();
 		OGLR::Window::pollEvents();
 
