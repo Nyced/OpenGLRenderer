@@ -57,4 +57,4 @@ private:
 	unsigned int m_ID{};
 };
 
-}
+} // namespace OGLR

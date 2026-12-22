@@ -1,6 +1,9 @@
 #include "shaders.h"
 
-OGLR::ShaderFile::ShaderFile(std::filesystem::path path)
+namespace OGLR
+{
+
+ShaderFile::ShaderFile(std::filesystem::path path)
 {
 	std::ifstream fileStream{ path, std::ios::binary };
 	if (!fileStream)
@@ -15,26 +18,26 @@ OGLR::ShaderFile::ShaderFile(std::filesystem::path path)
 	m_data = std::move(data);
 }
 
-const std::string& OGLR::ShaderFile::getData() const
+const std::string& ShaderFile::getData() const
 {
 	return m_data;
 }
 
-unsigned int OGLR::Shader::getID() const
+unsigned int Shader::getID() const
 {
 	return m_ID;
 }
 
-OGLR::Shader::Shader(std::filesystem::path path)
+Shader::Shader(std::filesystem::path path)
 	:m_shaderCode{path}
 { }
 
-OGLR::Shader::~Shader()
+Shader::~Shader()
 {
 	glDeleteShader(m_ID);
 }
 
-unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& source)
+unsigned int Shader::createCompiledShader(int type, const std::string& source)
 {
 	unsigned int ID{ glCreateShader(type) };
 	const GLchar* srcC = source.c_str();
@@ -61,28 +64,28 @@ unsigned int OGLR::Shader::createCompiledShader(int type, const std::string& sou
 	return ID;
 }
 
-OGLR::VertexShader::VertexShader(std::filesystem::path path)
+VertexShader::VertexShader(std::filesystem::path path)
 	: Shader{ path }
 {
-	m_ID = OGLR::Shader::createCompiledShader(GL_VERTEX_SHADER, m_shaderCode.getData());
+	m_ID = Shader::createCompiledShader(GL_VERTEX_SHADER, m_shaderCode.getData());
 }
 
-OGLR::FragmentShader::FragmentShader(std::filesystem::path path)
+FragmentShader::FragmentShader(std::filesystem::path path)
 	: Shader{ path }
 {
-	m_ID = OGLR::Shader::createCompiledShader(GL_FRAGMENT_SHADER, m_shaderCode.getData());
+	m_ID = Shader::createCompiledShader(GL_FRAGMENT_SHADER, m_shaderCode.getData());
 }
 
-OGLR::ShaderProgram::ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader)
-	:m_ID{OGLR::ShaderProgram::createCompiledProgram(vertexShader, fragmentShader)}
+ShaderProgram::ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader)
+	:m_ID{ShaderProgram::createCompiledProgram(vertexShader, fragmentShader)}
 { }
 
-unsigned int OGLR::ShaderProgram::getID() const
+unsigned int ShaderProgram::getID() const
 {
 	return m_ID;
 }
 
-unsigned int OGLR::ShaderProgram::createCompiledProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader)
+unsigned int ShaderProgram::createCompiledProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader)
 {
 	unsigned int ID{ glCreateProgram() };
 	glAttachShader(ID, vertexShader.getID());
@@ -93,3 +96,5 @@ unsigned int OGLR::ShaderProgram::createCompiledProgram(const VertexShader& vert
 
 	return ID;
 }
+
+} // namespace OGLR
