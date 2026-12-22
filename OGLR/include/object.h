@@ -20,9 +20,11 @@ public:
 	Mesh(std::vector<Vertex> vertices);
 	unsigned int getVertexBufferID();
 	unsigned int getVertexArrayID();
+	unsigned int getIndexArrayID();
 
-	void bindVertexBuffer(int bufferType = GL_ARRAY_BUFFER);
 	void bindVertexArray();
+	void bindVertexBuffer();
+	void bindIndicesBuffer();
 
 private:
 	[[nodiscard("Function to generate buffer was called, but the ID of the buffer was not used")]]
@@ -32,8 +34,9 @@ private:
 	void bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO);
 
 	std::vector<Vertex> m_vertices{};
-	unsigned int m_VBO;
 	unsigned int m_VAO;
+	unsigned int m_VBO;
+	unsigned int m_EBO;
 };
 
 } // namespace OGLR

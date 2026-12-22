@@ -24,9 +24,19 @@ unsigned int Mesh::getVertexArrayID()
 	return m_VAO;
 }
 
-void Mesh::bindVertexBuffer(int bufferType)
+unsigned int Mesh::getIndexArrayID()
 {
-	glBindBuffer(bufferType, getVertexBufferID());
+	return m_EBO;
+}
+
+void Mesh::bindVertexBuffer()
+{
+	glBindBuffer(GL_ARRAY_BUFFER, getVertexBufferID());
+}
+
+void Mesh::bindIndicesBuffer()
+{
+	glBindBuffer(GL_ARRAY_BUFFER, getIndexArrayID());
 }
 
 void Mesh::bindVertexArray()
