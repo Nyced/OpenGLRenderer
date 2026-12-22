@@ -42,6 +42,12 @@ WindowSizeCallback Renderer::getWindowSizeCallback()
 		};
 }
 
+void Renderer::drawMesh(const Mesh& mesh)
+{
+	mesh.bindVertexArray();
+	glDrawElements(GL_TRIANGLES, mesh.getNumVerties(), GL_UNSIGNED_INT, 0);
+}
+
 
 // ==== Engine ====
 
