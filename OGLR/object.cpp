@@ -10,9 +10,9 @@ Mesh::Mesh(std::vector<Vertex> vertices)
 	m_VBO = generateBuffer();
 	m_EBO = generateBuffer();
 	bindVertexArray();
-	bufferVertexData(m_vertices, m_VBO);
+	bufferVertexData(m_vertices);
 	Vertex::setBufferAttrib(m_VBO);
-
+	bufferIndexData(m_indices);
 
 	bindVertexBuffer();
 }
@@ -61,7 +61,7 @@ unsigned int Mesh::generateVertexArray()
 	return VAO;
 }
 
-void Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO)
+void Mesh::bufferVertexData(const std::vector<Vertex>& vertices)
 {
 	// TODO maybe preserve state and then bind to the previous buffer by the end of the command?
 	// Because as of right now each funciton will change global state
@@ -70,10 +70,10 @@ void Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VB
 	glBufferData(GL_ARRAY_BUFFER, vertices.size() * Vertex::sizeBytes(), vertices.data(), GL_STATIC_DRAW);
 }
 
-void Mesh::bufferIndexData(const std::vector<int>& indices, unsigned int EBO)
+void Mesh::bufferIndexData(const std::vector<int>& indices)
 {
 	bindIndicesBuffer();
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(int), m_indices.data(), GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(int), indices.data(), GL_STATIC_DRAW);
 }
 
 void Vertex::setBufferAttrib(unsigned int VBO)
