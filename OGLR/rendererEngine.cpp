@@ -5,20 +5,12 @@
 namespace OGLR {
 
 bool initGlad()
-	:m_targetWindow(createInfo.createWindowInfo)
 {
 	static bool gladInitialized{ false };
 
 	if (gladInitialized)
 		return true;
 
-Window& Renderer::getWindow()
-{
-	return m_targetWindow;
-}
-
-bool Renderer::initGlad()
-{
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 		return false;
 
@@ -26,19 +18,50 @@ bool Renderer::initGlad()
 	return true;
 }
 
+
+// ==== Renderer ====
+
+Renderer::Renderer(CreateRendererInfo createInfo)
+{
+	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
+	if (!initGlad())
+		throw std::runtime_error("Renderer failed to initialize glad");
+	setViewportDimensions(createInfo.viewportWidth, createInfo.viewportHeight);
+}
+
 void Renderer::setViewportDimensions(int width, int height)
 {
 	glViewport(0, 0, width, height);
 }
 
-void Renderer::setWindowSizeCallback()
+WindowSizeCallback Renderer::getWindowSizeCallback()
 {
-	m_targetWindow.setWindowSizeCallback(
-		[this](int width, int height)
+	return[this](int width, int height)
 		{
 			this->setViewportDimensions(width, height);
-		}
-	);
+		};
 }
+
+
+// ==== Engine ====
+
+Engine::Engine(CreateEngineInfo createInfo)
+	: m_targetWindow{ createInfo.createWindowInfo }
+	, m_renderer{createInfo.createRenderInfo}
+{
+	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
+	if (!initGlad())
+		throw std::runtime_error("Engine failed to initialize glad");
+	
+	// set window size callback to call renderer's size callback
+	m_targetWindow.setWindowSizeCallback(m_renderer.getWindowSizeCallback());
+}
+
+Window& Engine::getWindow()
+{
+	return m_targetWindow;
+}
+
+
 
 } // namespace OGLR
