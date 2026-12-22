@@ -8,7 +8,7 @@ namespace OGLR {
 
 struct CreateRendererInfo
 {
-	OGLR::CreateWindowInfo createWindowInfo{};
+	CreateWindowInfo createWindowInfo{};
 };
 
 class Renderer
@@ -16,7 +16,7 @@ class Renderer
 public:
 	Renderer(CreateRendererInfo createInfo);
 
-	OGLR::Window& getWindow();
+	Window& getWindow();
 
 private:
 	// returns true on successfull glad load and false on fail
@@ -28,7 +28,7 @@ private:
 	void setViewportDimensions(int width, int height);
 	void setWindowSizeCallback();
 
-	OGLR::Window m_targetWindow{};
+	Window m_targetWindow{};
 };
 
 } // namespace OGLR

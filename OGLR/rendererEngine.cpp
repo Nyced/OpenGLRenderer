@@ -15,7 +15,7 @@ Renderer::Renderer(CreateRendererInfo createInfo)
 	setWindowSizeCallback();
 }
 
-OGLR::Window& Renderer::getWindow()
+Window& Renderer::getWindow()
 {
 	return m_targetWindow;
 }
