@@ -9,12 +9,16 @@ Mesh::Mesh(std::vector<Vertex> vertices)
 	m_VAO = generateVertexArray();
 	m_VBO = generateBuffer();
 	m_EBO = generateBuffer();
+
 	bindVertexArray();
 	bufferVertexData(m_vertices);
 	Vertex::setBufferAttrib(m_VBO);
+
 	bufferIndexData(m_indices);
 
+	// Bind neccesary buffers in case someone unbound them before. Should be unnecesary but jsut in case
 	bindVertexBuffer();
+	bindIndicesBuffer();
 }
 
 unsigned int Mesh::getVertexBufferID()
