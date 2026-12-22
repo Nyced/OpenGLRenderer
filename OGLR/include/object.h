@@ -17,7 +17,7 @@ struct Vertex
 class Mesh
 {
 public:
-	Mesh(std::vector<Vertex> vertices);
+	Mesh(std::vector<Vertex> vertices, std::vector<int> indices);
 	unsigned int getVertexBufferID();
 	unsigned int getVertexArrayID();
 	unsigned int getIndexBufferID();

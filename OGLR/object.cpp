@@ -1,11 +1,29 @@
 #include "include/object.h"
+#include <stdexcept>
+#include <algorithm>
 
 namespace OGLR
 {
 
-Mesh::Mesh(std::vector<Vertex> vertices)
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<int> indices)
 	: m_vertices{vertices}
+	, m_indices{indices}
 {
+	if (m_vertices.size() == 0 && m_indices.size() != 0)
+		throw std::runtime_error("Tried creating an ill-defined mesh: Empty vertices data but some indices data present");
+
+	if (m_vertices.size() != 0 && m_indices.size() == 0)
+		throw std::runtime_error("Tried creating an ill-defined mesh: Empty indices data but some vertices data present");
+
+	if (!m_indices.empty() && std::ranges::max(m_indices) >= m_vertices.size())
+		throw std::runtime_error("Tried creating a ill-defined mesh: Indices out of range of vertex data present");
+
+	if (!m_indices.empty() && std::ranges::min(m_indices) < 0)
+		throw std::runtime_error("Tried creating a ill-defined mesh: Negative indices present");
+
+	if (m_indices.size() % 3 != 0)
+		throw std::runtime_error("Tried creating a ill-defined mesh: Indices ammount are not multiple of 3");
+
 	m_VAO = generateVertexArray();
 	m_VBO = generateBuffer();
 	m_EBO = generateBuffer();
