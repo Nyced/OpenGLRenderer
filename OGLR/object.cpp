@@ -1,6 +1,8 @@
 #include "include/object.h"
 #include <stdexcept>
 #include <algorithm>
+#include <ranges>
+#include <vector>
 
 namespace OGLR
 {
@@ -38,6 +40,10 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<int> indices)
 	bindVertexBuffer();
 	bindIndicesBuffer();
 }
+
+Mesh::Mesh(std::vector<Vertex> vertices)
+	: Mesh(vertices, std::views::iota(0, static_cast<int>(vertices.size())) | std::ranges::to<std::vector>())
+{ }
 
 unsigned int Mesh::getVertexBufferID()
 {

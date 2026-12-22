@@ -18,6 +18,7 @@ class Mesh
 {
 public:
 	Mesh(std::vector<Vertex> vertices, std::vector<int> indices);
+	Mesh(std::vector<Vertex> vertices);
 	unsigned int getVertexBufferID();
 	unsigned int getVertexArrayID();
 	unsigned int getIndexBufferID();
