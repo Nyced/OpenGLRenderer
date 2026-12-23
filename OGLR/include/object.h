@@ -5,15 +5,17 @@
 #include "shaders.h"
 #include <string>
 #include <memory>
+#include <vector>
+#include <map>
 
 namespace OGLR
 {
 
+using ObjectType = std::string;
+using ShaderID = std::string;
+
 class ObjectI
 {
-	using ObjectType = std::string;
-	using ShaderID = std::string
-
 public:
 	virtual ~ObjectI() = default;
 	virtual void draw(const Renderer& renderer) const = 0;
@@ -30,7 +32,22 @@ public:
 	const std::vector<std::unique_ptr<ObjectI>>& getAllObjects() const;
 
 	template<typename T>
-	std::vector<std::unique_ptr<T*>> getObjects() const;
+	std::vector<T*> getObjects() const;
+
+private:
+	std::vector<std::unique_ptr<ObjectI>> m_objects{};
 };
+
+template<typename T>
+std::vector<T*> Scene::getObjects() const
+{
+	std::vector<T*> objects;
+	for (const auto& object : m_objects)
+	{
+		if (auto* casted = dynamic_cast<T*>(object.get()))
+			objects.push_back(casted);
+	}
+	return objects;
+}
 
 } // namespace OGLR
