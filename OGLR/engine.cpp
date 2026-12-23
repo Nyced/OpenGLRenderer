@@ -24,4 +24,14 @@ Renderer& Engine::getRenderer()
 	return m_renderer;
 }
 
+void Engine::drawScene(const Scene& scene)
+{
+	OGLR::Window::clear();
+
+	scene.draw(getRenderer());
+
+	getWindow().swapBuffers();
+	OGLR::Window::pollEvents();
+}
+
 } // namespace OGLR

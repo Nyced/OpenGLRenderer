@@ -21,6 +21,8 @@ public:
 
 	Window& getWindow();
 	Renderer& getRenderer();
+
+	void drawScene(const Scene& scene);
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;
