@@ -8,6 +8,10 @@
 #include <vector>
 #include <optional>
 
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtc/quaternion.hpp>
+#include <glm/gtx/quaternion.hpp>
+
 namespace OGLR
 {
 
@@ -80,5 +84,24 @@ T* Scene::addObject(std::unique_ptr<T>&& ptr)
 	m_objects.push_back(std::move(ptr));
 	return rawPtr;
 }
+
+// ==== Basic objects implementations ====
+
+class Entity : public ObjectI
+{
+public:
+	Entity(Mesh mesh, std::string name = "Mesh", glm::vec3 pos = glm::vec3(0.0f, 0.0f, 0.0f), glm::quat rot = glm::quat(1.0f, 0.0f, 0.0f, 0.0f),
+		std::optional<ShaderID> shaderNeeded = std::nullopt);
+
+	void draw(const Renderer& renderer) const override;
+	const std::string& getName() const override;
+	std::optional<ShaderID> getShaderNeeded() const override;
+private:
+	std::string m_name{};
+	Mesh m_mesh;
+	glm::vec3 m_position{};
+	glm::quat m_rotation{};
+	std::optional<ShaderID> m_shaderNeeded{};
+};
 
 } // namespace OGLR

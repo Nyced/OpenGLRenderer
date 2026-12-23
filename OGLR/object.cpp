@@ -40,4 +40,31 @@ std::optional<ShaderID> Scene::getShaderNeeded() const
 	return std::nullopt; // Scenes explicitly cannot set shaders. Check header for why
 }
 
+// ==== Basic objects implementations ====
+
+Entity::Entity(Mesh mesh, std::string name = "Mesh", glm::vec3 pos, glm::quat rot, std::optional<ShaderID> shaderNeeded)
+	: m_mesh{mesh}
+	, m_name{name}
+	, m_position{pos}
+	, m_rotation{rot}
+	, m_shaderNeeded{shaderNeeded}
+{
+}
+
+void Entity::draw(const Renderer& renderer) const
+{
+	renderer.drawMesh(m_mesh);
+	// TODO add renderer funcitons to draw mesh in proper position. RN it jsut draws mesh in the middle of a screen
+}
+
+const std::string& Entity::getName() const
+{
+	return m_name;
+}
+
+std::optional<ShaderID> Entity::getShaderNeeded() const
+{
+	return m_shaderNeeded;
+}
+
 } // namespace OGLR
