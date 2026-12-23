@@ -11,11 +11,15 @@ namespace OGLR
 
 class ObjectI
 {
+	using ObjectType = std::string;
+	using ShaderID = std::string
+
 public:
 	virtual ~ObjectI() = default;
 	virtual void draw(const Renderer& renderer) const = 0;
-	virtual std::string getName() const = 0;
-	virtual std::string getShaderName() const = 0;
+	virtual const std::string& getName() const = 0;
+	virtual const ShaderID& getShaderNeeded() const = 0;
+	virtual const ObjectType& getType() const = 0;
 };
 
 class Scene
