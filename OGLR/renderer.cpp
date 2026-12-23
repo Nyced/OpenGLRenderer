@@ -1,4 +1,4 @@
-#include "rendererEngine.h"	
+#include "renderer.h"	
 #include <stdexcept>
 #include <iostream>
 
@@ -18,8 +18,6 @@ bool initGlad()
 	return true;
 }
 
-
-// ==== Renderer ====
 
 Renderer::Renderer(CreateRendererInfo createInfo)
 {
@@ -42,26 +40,10 @@ WindowSizeCallback Renderer::getWindowSizeCallback()
 		};
 }
 
-
-// ==== Engine ====
-
-Engine::Engine(CreateEngineInfo createInfo)
-	: m_targetWindow{ createInfo.createWindowInfo }
-	, m_renderer{createInfo.createRenderInfo}
+void Renderer::drawMesh(const Mesh& mesh) const
 {
-	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
-	if (!initGlad())
-		throw std::runtime_error("Engine failed to initialize glad");
-	
-	// set window size callback to call renderer's size callback
-	m_targetWindow.setWindowSizeCallback(m_renderer.getWindowSizeCallback());
+	mesh.bindVertexArray();
+	glDrawElements(GL_TRIANGLES, mesh.getNumVertices(), GL_UNSIGNED_INT, 0);
 }
-
-Window& Engine::getWindow()
-{
-	return m_targetWindow;
-}
-
-
 
 } // namespace OGLR

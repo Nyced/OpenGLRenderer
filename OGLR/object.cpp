@@ -1,74 +1,70 @@
-#include "include/object.h"
+#include "object.h"
 
 namespace OGLR
 {
+Scene::Scene(std::vector<std::unique_ptr<ObjectI>>&& objects, std::string name)
+	: m_objects {std::move(objects)}
+	, m_name {name}
+{ }
 
-Mesh::Mesh(std::vector<Vertex> vertices)
-	: m_vertices{vertices}
+Scene::Scene(std::string name)
+	: Scene{ {}, name }
+{ }
+
+const std::vector<std::unique_ptr<ObjectI>>& Scene::getAllObjects() const
 {
-	m_VAO = generateVertexArray();
-	m_VBO = generateVertexBuffer();
-	bindVertexArray();
-	bufferVertexData(m_vertices, m_VBO);
-	Vertex::setBufferAttrib(m_VBO);
-	bindVertexBuffer();
+	return m_objects;
+}
+bool Scene::removeObject(const ObjectI* targetObject)
+{
+	auto targetFinder{
+		[targetObject](const auto& ptr) {
+		return ptr.get() == targetObject;
+		}
+	};
+	return std::erase_if(m_objects, targetFinder) > 0;
+}
+void Scene::draw(const Renderer& renderer) const
+{
+	for (const auto& childObject : m_objects)
+	{
+		childObject.get()->draw(renderer);
+	}
+}
+const std::string& Scene::getName() const
+{
+	return m_name;
+}
+std::optional<ShaderID> Scene::getShaderNeeded() const
+{
+	return std::nullopt; // Scenes explicitly cannot set shaders. Check header for why
 }
 
-unsigned int Mesh::getVertexBufferID()
+// ==== Basic objects implementations ====
+
+Entity::Entity(Mesh mesh, std::string name, glm::vec3 pos, glm::quat rot, std::optional<ShaderID> shaderNeeded)
+	: m_mesh{mesh}
+	, m_name{name}
+	, m_position{pos}
+	, m_rotation{rot}
+	, m_shaderNeeded{shaderNeeded}
 {
-	return m_VBO;
 }
 
-unsigned int Mesh::getVertexArrayID()
+void Entity::draw(const Renderer& renderer) const
 {
-	return m_VAO;
+	renderer.drawMesh(m_mesh);
+	// TODO add renderer funcitons to draw mesh in proper position. RN it jsut draws mesh in the middle of a screen
 }
 
-void Mesh::bindVertexBuffer(int bufferType)
+const std::string& Entity::getName() const
 {
-	glBindBuffer(bufferType, m_VBO);
+	return m_name;
 }
 
-void Mesh::bindVertexArray()
+std::optional<ShaderID> Entity::getShaderNeeded() const
 {
-	glad_glBindVertexArray(m_VAO);
-}
-
-unsigned int Mesh::generateVertexBuffer()
-{
-	unsigned int VBO;
-	glGenBuffers(1, &VBO);
-	return VBO;
-}
-
-unsigned int Mesh::generateVertexArray()
-{
-	unsigned int VAO;
-	glGenVertexArrays(1, &VAO);
-	return VAO;
-}
-
-void Mesh::bufferVertexData(const std::vector<Vertex>& vertices, unsigned int VBO)
-{
-	// TODO maybe preserve state and then bind to the previous buffer by the end of the command?
-	// Because as of right now each funciton will change global state
-	// This can be done to each glBindBuffer call, so i wont repeat that everywehre
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, vertices.size() * Vertex::sizeBytes(), vertices.data(), GL_STATIC_DRAW);
-	glBindBuffer(GL_ARRAY_BUFFER, 0); // I hate global state machines
-	// I would rather change global state to 0, in case i forget to set global state somewhere down the line
-	// it will break lodly rather than change stuff in unexpected ways
-}
-
-void Vertex::setBufferAttrib(unsigned int VBO)
-{
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
-	// pos
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
-	glEnableVertexAttribArray(0);
-
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	return m_shaderNeeded;
 }
 
 } // namespace OGLR

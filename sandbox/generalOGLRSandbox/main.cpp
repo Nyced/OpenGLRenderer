@@ -1,4 +1,4 @@
-#include "rendererEngine.h"	
+#include "engine.h"
 
 int main()
 {
@@ -32,10 +32,20 @@ int main()
 	} };
 
 	OGLR::Mesh mesh2{ {
-			OGLR::Vertex{.position = {-0.5f, +0.5f, +0.0f}},
 			OGLR::Vertex{.position = {+0.5f, +0.5f, +0.0f}},
-			OGLR::Vertex{.position = {+0.0f, -0.5f, +0.0f}},
-	} };
+			OGLR::Vertex{.position = {+0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
+			OGLR::Vertex{.position = {-0.5f, +0.5f, +0.0f}},
+	},	{
+			0, 1, 3,
+			1, 2, 3
+	}};
+
+	OGLR::Scene scene1{ "Scene 1" };
+	OGLR::Scene scene2{ "Scene 2" };
+
+	scene1.createObject<OGLR::Entity>(mesh1);
+	scene2.addObject(std::make_unique<OGLR::Entity>(mesh2));
 
 	auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
 	auto vertexPath{ shadersPath / "basic.vert" };
@@ -49,6 +59,7 @@ int main()
 	double pastTime{ glfwGetTime() };
 	double timeSinceSwitch{};
 	bool wrongTriangle{};
+	glUseProgram(shaderProgram.getID());
 	while (!window.getShouldClose())
 	{
 		double currentTime = glfwGetTime();
@@ -61,18 +72,11 @@ int main()
 			wrongTriangle = !wrongTriangle;
 		}
 
-
-		if (wrongTriangle)
-			mesh2.bindVertexArray();
-		else
-			mesh1.bindVertexArray();
 		
-
-		OGLR::Window::clear();
-		glUseProgram(shaderProgram.getID());
-		glDrawArrays(GL_TRIANGLES, 0, 3);
-		window.swapBuffers();
-		OGLR::Window::pollEvents();
+		if (wrongTriangle)
+			engine.drawScene(scene2);
+		else
+			engine.drawScene(scene1);
 
 		pastTime = currentTime;
 		
