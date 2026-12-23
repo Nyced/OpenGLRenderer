@@ -25,7 +25,8 @@ public:
 class Scene : public ObjectI
 {
 public:
-	Scene();
+	Scene(std::vector<std::unique_ptr<ObjectI>>&& objects, std::string name = "Scene");
+	Scene(std::string name = "Scene");
 
 	const std::vector<std::unique_ptr<ObjectI>>& getAllObjects() const;
 
