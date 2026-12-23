@@ -22,7 +22,7 @@ public:
 	virtual std::optional<ShaderID> getShaderNeeded() const = 0;
 };
 
-class Scene
+class Scene : public ObjectI
 {
 public:
 	Scene();
@@ -32,8 +32,15 @@ public:
 	template<typename T>
 	std::vector<T*> getObjects() const;
 
+	void draw(const Renderer& renderer) const override; // TODO just draw everything inside it
+	const std::string& getName() const override;
+	std::optional<ShaderID> getShaderNeeded() const override; // TODO return no shader. 
+	// Scenes cant set their shaders because doing so wouldnt affect anyhing drawn since they would overrite its choise.
+	// I guess you could implement it by making scene override shader of each children. Thats not unreasonable
+
 private:
 	std::vector<std::unique_ptr<ObjectI>> m_objects{};
+	std::string m_name{};
 };
 
 template<typename T>
