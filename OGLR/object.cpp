@@ -42,7 +42,7 @@ std::optional<ShaderID> Scene::getShaderNeeded() const
 
 // ==== Basic objects implementations ====
 
-Entity::Entity(Mesh mesh, std::string name = "Mesh", glm::vec3 pos, glm::quat rot, std::optional<ShaderID> shaderNeeded)
+Entity::Entity(Mesh mesh, std::string name, glm::vec3 pos, glm::quat rot, std::optional<ShaderID> shaderNeeded)
 	: m_mesh{mesh}
 	, m_name{name}
 	, m_position{pos}
