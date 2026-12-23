@@ -21,7 +21,7 @@ class Renderer
 public:
 	Renderer(CreateRendererInfo createInfo);
 	WindowSizeCallback getWindowSizeCallback();
-	void drawMesh(const Mesh& mesh);
+	void drawMesh(const Mesh& mesh) const;
 private:
 
 	// right now this is setting a global state of all glad

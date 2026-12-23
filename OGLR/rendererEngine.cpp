@@ -42,7 +42,7 @@ WindowSizeCallback Renderer::getWindowSizeCallback()
 		};
 }
 
-void Renderer::drawMesh(const Mesh& mesh)
+void Renderer::drawMesh(const Mesh& mesh) const
 {
 	mesh.bindVertexArray();
 	glDrawElements(GL_TRIANGLES, mesh.getNumVertices(), GL_UNSIGNED_INT, 0);
