@@ -33,6 +33,11 @@ public:
 	template<typename T>
 	std::vector<T*> getObjects() const;
 
+	template<typename T, typename... Args>
+	T* createObject(Args&&... args);
+
+	bool removeObject(const ObjectI* targetObject);
+
 	void draw(const Renderer& renderer) const override; // TODO just draw everything inside it
 	const std::string& getName() const override;
 	std::optional<ShaderID> getShaderNeeded() const override; // TODO return no shader. 
@@ -54,6 +59,15 @@ std::vector<T*> Scene::getObjects() const
 			objects.push_back(casted);
 	}
 	return objects;
+}
+
+template<typename T, typename ...Args>
+inline T* Scene::createObject(Args && ...args)
+{
+	auto ptr = std::make_unique<T>(std::forward<Args>(args)...);
+	T* rawPtr = ptr.get();
+	m_objects.push_back(std::move(ptr));
+	return rawPtr;
 }
 
 } // namespace OGLR

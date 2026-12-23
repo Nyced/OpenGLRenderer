@@ -15,6 +15,15 @@ const std::vector<std::unique_ptr<ObjectI>>& Scene::getAllObjects() const
 {
 	return m_objects;
 }
+bool Scene::removeObject(const ObjectI* targetObject)
+{
+	auto targetFinder{
+		[targetObject](const auto& ptr) {
+		return ptr.get() == targetObject;
+		}
+	};
+	return std::erase_if(m_objects, targetFinder) > 0;
+}
 void Scene::draw(const Renderer& renderer) const
 {
 	for (const auto& childObject : m_objects)
