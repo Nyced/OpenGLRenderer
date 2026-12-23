@@ -6,12 +6,10 @@
 #include <string>
 #include <memory>
 #include <vector>
-#include <map>
 
 namespace OGLR
 {
 
-using ObjectType = std::string;
 using ShaderID = std::string;
 
 class ObjectI
@@ -21,7 +19,6 @@ public:
 	virtual void draw(const Renderer& renderer) const = 0;
 	virtual const std::string& getName() const = 0;
 	virtual const ShaderID& getShaderNeeded() const = 0;
-	virtual const ObjectType& getType() const = 0;
 };
 
 class Scene
