@@ -36,6 +36,9 @@ public:
 	template<typename T, typename... Args>
 	T* createObject(Args&&... args);
 
+	template<typename T>
+	T* addObject(std::unique_ptr<T>&& ptr);
+
 	bool removeObject(const ObjectI* targetObject);
 
 	void draw(const Renderer& renderer) const override; // TODO just draw everything inside it
@@ -62,9 +65,17 @@ std::vector<T*> Scene::getObjects() const
 }
 
 template<typename T, typename ...Args>
-inline T* Scene::createObject(Args && ...args)
+T* Scene::createObject(Args && ...args)
 {
 	auto ptr = std::make_unique<T>(std::forward<Args>(args)...);
+	T* rawPtr = ptr.get();
+	m_objects.push_back(std::move(ptr));
+	return rawPtr;
+}
+
+template<typename T>
+T* Scene::addObject(std::unique_ptr<T>&& ptr)
+{
 	T* rawPtr = ptr.get();
 	m_objects.push_back(std::move(ptr));
 	return rawPtr;
