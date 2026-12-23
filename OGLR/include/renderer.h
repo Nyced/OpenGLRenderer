@@ -30,22 +30,4 @@ private:
 	void setViewportDimensions(int width, int height);
 };
 
-struct CreateEngineInfo
-{
-	CreateRendererInfo createRenderInfo{};
-	CreateWindowInfo createWindowInfo{};
-};
-
-class Engine
-{
-public:
-	Engine(CreateEngineInfo createInfo);
-
-	Window& getWindow();
-	Renderer& getRenderer();
-private:
-	Window m_targetWindow;
-	Renderer m_renderer;
-};
-
 } // namespace OGLR

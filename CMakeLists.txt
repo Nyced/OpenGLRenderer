@@ -30,7 +30,7 @@ target_include_directories(glad PUBLIC external/glad/include)
 
 
 # ------ OGLR. Main renderer library ------
-add_library(OGLR OGLR/rendererEngine.cpp)
+add_library(OGLR OGLR/renderer.cpp OGLR/engine.cpp)
 target_sources(OGLR PRIVATE OGLR/mesh.cpp)
 target_sources(OGLR PRIVATE OGLR/shaders.cpp)
 target_sources(OGLR PRIVATE OGLR/object.cpp)
