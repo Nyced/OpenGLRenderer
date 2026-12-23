@@ -27,7 +27,10 @@ class Scene
 public:
 	Scene();
 
-	const std::vector<std::unique_ptr<ObjectI>> getObjects() const;
+	const std::vector<std::unique_ptr<ObjectI>>& getAllObjects() const;
+
+	template<typename T>
+	std::vector<std::unique_ptr<T*>> getObjects() const;
 };
 
 } // namespace OGLR
