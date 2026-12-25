@@ -26,6 +26,8 @@ public:
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;
+	// TODO add other things alongside renderer that could be used alongside for rendering
+	// Like for example a shader manager
 };
 
 } // namespace OGLR
