@@ -28,6 +28,12 @@ void Engine::drawScene(const Scene& scene)
 {
 	OGLR::Window::clear();
 
+	// TODO This was bad idea. We basically have 0 controll over what do we draw. 
+	// I really should have Engine draw everything 1 by 1 by getting each kid from a scene
+	// To be able to draw children the context parameter passed to object should simply call draw scene itself on the engine
+	// This way Engine actually has controll over drawing process
+	// Maybe add a function to context class that would allow object to draw scenes? 
+	// That way we dont have to expose engine itself, but only the drawscene functionality
 	scene.draw(getRenderer());
 
 	getWindow().swapBuffers();
