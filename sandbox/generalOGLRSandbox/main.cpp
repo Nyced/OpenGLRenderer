@@ -1,5 +1,11 @@
 #include "engine.h"
 
+#ifdef _WIN32
+const auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
+#elif __linux__
+const auto shadersPath{ std::filesystem::path{"/"} / "home" / "nikita" / "Dev" / "repos" / "OpenGLRenderer" / "shaders"};
+#endif
+
 int main()
 {
 	OGLR::CreateWindowInfo windowCreateInfo{
@@ -47,7 +53,6 @@ int main()
 	scene1.createObject<OGLR::Entity>(mesh1);
 	scene2.addObject(std::make_unique<OGLR::Entity>(mesh2));
 
-	auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
 	auto vertexPath{ shadersPath / "basic.vert" };
 	auto fragmentPath{ shadersPath / "basic.frag" };
 	
