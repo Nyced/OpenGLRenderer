@@ -15,12 +15,13 @@
 namespace OGLR
 {
 
+class DrawContext;
 
 class ObjectI
 {
 public:
 	virtual ~ObjectI() = default;
-	virtual void draw(const Renderer& renderer) const = 0;
+	virtual void draw(DrawContext& context) const = 0;
 	virtual const std::string& getName() const = 0;
 	virtual std::optional<ShaderID> getShaderNeeded() const = 0;
 };
@@ -44,7 +45,7 @@ public:
 
 	bool removeObject(const ObjectI* targetObject);
 
-	void draw(const Renderer& renderer) const override; // TODO just draw everything inside it
+	void draw(DrawContext& context) const override; // TODO just draw everything inside it
 	const std::string& getName() const override;
 	std::optional<ShaderID> getShaderNeeded() const override; // TODO return no shader. 
 	// Scenes cant set their shaders because doing so wouldnt affect anyhing drawn since they would overrite its choise.
@@ -92,7 +93,7 @@ public:
 	Entity(Mesh mesh, std::string name = "Mesh", glm::vec3 pos = glm::vec3(0.0f, 0.0f, 0.0f), glm::quat rot = glm::quat(1.0f, 0.0f, 0.0f, 0.0f),
 		std::optional<ShaderID> shaderNeeded = std::nullopt);
 
-	void draw(const Renderer& renderer) const override;
+	void draw(DrawContext& context) const override;
 	const std::string& getName() const override;
 	std::optional<ShaderID> getShaderNeeded() const override;
 private:

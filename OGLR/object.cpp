@@ -1,4 +1,5 @@
 #include "object.h"
+#include "drawContext.h"
 
 namespace OGLR
 {
@@ -24,12 +25,9 @@ bool Scene::removeObject(const ObjectI* targetObject)
 	};
 	return std::erase_if(m_objects, targetFinder) > 0;
 }
-void Scene::draw(const Renderer& renderer) const
+void Scene::draw(DrawContext& context) const
 {
-	for (const auto& childObject : m_objects)
-	{
-		childObject.get()->draw(renderer);
-	}
+	context.draw(getAllObjects());
 }
 const std::string& Scene::getName() const
 {
@@ -51,9 +49,9 @@ Entity::Entity(Mesh mesh, std::string name, glm::vec3 pos, glm::quat rot, std::o
 {
 }
 
-void Entity::draw(const Renderer& renderer) const
+void Entity::draw(DrawContext& context) const
 {
-	renderer.drawMesh(m_mesh);
+	context.draw(m_mesh);
 	// TODO add renderer funcitons to draw mesh in proper position. RN it jsut draws mesh in the middle of a screen
 }
 
