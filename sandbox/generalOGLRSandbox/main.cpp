@@ -24,7 +24,8 @@ int main()
 
 	OGLR::CreateEngineInfo engineCreateInfo{
 		.createRenderInfo = rendererCreateInfo,
-		.createWindowInfo = windowCreateInfo
+		.createWindowInfo = windowCreateInfo,
+		.clearColor = OGLR::Color(0.3, 0.2, 0.3, 1.0)
 	};
 
 	OGLR::Engine engine{ engineCreateInfo };
