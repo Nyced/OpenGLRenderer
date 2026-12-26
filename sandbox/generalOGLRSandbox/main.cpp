@@ -79,9 +79,9 @@ int main()
 
 		
 		if (wrongTriangle)
-			engine.drawScene(scene2);
+			engine.drawFrameOnScreen(scene2);
 		else
-			engine.drawScene(scene1);
+			engine.drawFrameOnScreen(scene1);
 
 		pastTime = currentTime;
 		
