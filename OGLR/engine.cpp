@@ -13,6 +13,8 @@ Engine::Engine(CreateEngineInfo createInfo)
 
 	// set window size callback to call renderer's size callback
 	m_targetWindow.setWindowSizeCallback(m_renderer.getWindowSizeCallback());
+
+	setClearColor(createInfo.clearColor);
 }
 
 Window& Engine::getWindow()

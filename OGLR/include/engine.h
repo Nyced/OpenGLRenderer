@@ -14,6 +14,7 @@ struct CreateEngineInfo
 {
 	CreateRendererInfo createRenderInfo{};
 	CreateWindowInfo createWindowInfo{};
+	Color clearColor{};
 };
 
 class Engine
