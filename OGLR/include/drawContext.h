@@ -43,13 +43,3 @@ bool DrawContext::setUniform(UniformID uniform, const T& value)
 }
 
 } // namespace OGLR
-
-// TODO IDEA for now
-// 
-// drawContext.h includes engine.h becauuse templates
-// 
-// engine.cpp includes drawContext.h
-// object.cpp includes drawContext.h
-// 
-// object.h forward declares drawContext.h
-// engine.h forward declares drawContext.h
