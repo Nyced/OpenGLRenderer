@@ -8,6 +8,8 @@
 
 namespace OGLR {
 
+class DrawContext;
+
 struct CreateEngineInfo
 {
 	CreateRendererInfo createRenderInfo{};
@@ -22,7 +24,11 @@ public:
 	Window& getWindow();
 	Renderer& getRenderer();
 
+	DrawContext getContext();
+
+	void drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects);
 	void drawScene(const Scene& scene);
+	void drawFrameOnScreen(const Scene& scene);
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;
