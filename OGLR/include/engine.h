@@ -24,6 +24,7 @@ public:
 	Window& getWindow();
 	Renderer& getRenderer();
 
+
 	DrawContext getContext();
 
 	void drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects);
@@ -31,6 +32,10 @@ public:
 	void drawFrameOnScreen(const Scene& scene);
 
 	void drawMesh(const Mesh& mesh);
+
+
+	void setClearColor(Color color);
+	void clearFrameWithColor();
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;

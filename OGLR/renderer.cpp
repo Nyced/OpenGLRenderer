@@ -46,4 +46,14 @@ void Renderer::drawMesh(const Mesh& mesh) const
 	glDrawElements(GL_TRIANGLES, mesh.getNumVertices(), GL_UNSIGNED_INT, 0);
 }
 
+void Renderer::setClearColor(Color color)
+{
+	glClearColor(color.r, color.g, color.b, color.a);
+}
+
+void Renderer::clearWithColor()
+{
+	glClear(GL_COLOR_BUFFER_BIT);
+}
+
 } // namespace OGLR

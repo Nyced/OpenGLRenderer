@@ -59,4 +59,14 @@ void Engine::drawMesh(const Mesh& mesh)
 	m_renderer.drawMesh(mesh);
 }
 
+void Engine::setClearColor(Color color)
+{
+	m_renderer.setClearColor(color);
+}
+
+void Engine::clearFrameWithColor()
+{
+	m_renderer.clearWithColor();
+}
+
 } // namespace OGLR
