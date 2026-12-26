@@ -34,6 +34,7 @@ add_library(OGLR OGLR/renderer.cpp OGLR/engine.cpp)
 target_sources(OGLR PRIVATE OGLR/mesh.cpp)
 target_sources(OGLR PRIVATE OGLR/shaders.cpp)
 target_sources(OGLR PRIVATE OGLR/object.cpp)
+target_sources(OGLR PRIVATE OGLR/drawContext.cpp)
 
 target_include_directories(OGLR PUBLIC OGLR/include)
 

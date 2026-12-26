@@ -28,6 +28,20 @@ private:
 	Engine& m_engine;
 };
 
+template<typename T>
+bool DrawContext::setUniform(ShaderID shader, UniformID uniform, const T& value)
+{
+	// TODO implement me
+	return false;
+}
+
+template<typename T>
+bool DrawContext::setUniform(UniformID uniform, const T& value)
+{
+	// TODO implement me
+	return false;
+}
+
 } // namespace OGLR
 
 // TODO IDEA for now
