@@ -6,6 +6,8 @@
 
 namespace OGLR {
 
+using Color = glm::vec4;
+
 // returns true on successfull glad load and false on fail
 bool initGlad();
 
@@ -22,6 +24,9 @@ public:
 	Renderer(CreateRendererInfo createInfo);
 	WindowSizeCallback getWindowSizeCallback();
 	void drawMesh(const Mesh& mesh) const;
+
+	void setClearColor(Color color);
+	void clearWithColor();
 private:
 
 	// right now this is setting a global state of all glad

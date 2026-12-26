@@ -1,4 +1,5 @@
 #include "engine.h"
+#include "drawContext.h"
 
 namespace OGLR{
 
@@ -12,6 +13,8 @@ Engine::Engine(CreateEngineInfo createInfo)
 
 	// set window size callback to call renderer's size callback
 	m_targetWindow.setWindowSizeCallback(m_renderer.getWindowSizeCallback());
+
+	setClearColor(createInfo.clearColor);
 }
 
 Window& Engine::getWindow()
@@ -24,14 +27,48 @@ Renderer& Engine::getRenderer()
 	return m_renderer;
 }
 
+DrawContext Engine::getContext()
+{
+	return DrawContext( *this );
+}
+
+void Engine::drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects)
+{
+	DrawContext context{ getContext() };
+	for (const auto& objectPtr : objects)
+	{
+		objectPtr.get()->draw(context);
+	}
+}
+
 void Engine::drawScene(const Scene& scene)
+{
+	drawObjects(scene.getAllObjects());
+}
+
+void Engine::drawFrameOnScreen(const Scene& scene)
 {
 	OGLR::Window::clear();
 
-	scene.draw(getRenderer());
+	drawScene(scene);
 
 	getWindow().swapBuffers();
 	OGLR::Window::pollEvents();
+}
+
+void Engine::drawMesh(const Mesh& mesh)
+{
+	m_renderer.drawMesh(mesh);
+}
+
+void Engine::setClearColor(Color color)
+{
+	m_renderer.setClearColor(color);
+}
+
+void Engine::clearFrameWithColor()
+{
+	m_renderer.clearWithColor();
 }
 
 } // namespace OGLR

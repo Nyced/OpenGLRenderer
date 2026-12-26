@@ -1,5 +1,11 @@
 #include "engine.h"
 
+#ifdef _WIN32
+const auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
+#elif __linux__
+const auto shadersPath{ std::filesystem::path{"/"} / "home" / "nikita" / "Dev" / "repos" / "OpenGLRenderer" / "shaders"};
+#endif
+
 int main()
 {
 	OGLR::CreateWindowInfo windowCreateInfo{
@@ -18,7 +24,8 @@ int main()
 
 	OGLR::CreateEngineInfo engineCreateInfo{
 		.createRenderInfo = rendererCreateInfo,
-		.createWindowInfo = windowCreateInfo
+		.createWindowInfo = windowCreateInfo,
+		.clearColor = OGLR::Color(0.3, 0.2, 0.3, 1.0)
 	};
 
 	OGLR::Engine engine{ engineCreateInfo };
@@ -47,7 +54,6 @@ int main()
 	scene1.createObject<OGLR::Entity>(mesh1);
 	scene2.addObject(std::make_unique<OGLR::Entity>(mesh2));
 
-	auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
 	auto vertexPath{ shadersPath / "basic.vert" };
 	auto fragmentPath{ shadersPath / "basic.frag" };
 	
@@ -74,9 +80,9 @@ int main()
 
 		
 		if (wrongTriangle)
-			engine.drawScene(scene2);
+			engine.drawFrameOnScreen(scene2);
 		else
-			engine.drawScene(scene1);
+			engine.drawFrameOnScreen(scene1);
 
 		pastTime = currentTime;
 		

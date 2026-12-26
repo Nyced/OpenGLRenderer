@@ -8,10 +8,13 @@
 
 namespace OGLR {
 
+class DrawContext;
+
 struct CreateEngineInfo
 {
 	CreateRendererInfo createRenderInfo{};
 	CreateWindowInfo createWindowInfo{};
+	Color clearColor{};
 };
 
 class Engine
@@ -22,10 +25,23 @@ public:
 	Window& getWindow();
 	Renderer& getRenderer();
 
+
+	DrawContext getContext();
+
+	void drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects);
 	void drawScene(const Scene& scene);
+	void drawFrameOnScreen(const Scene& scene);
+
+	void drawMesh(const Mesh& mesh);
+
+
+	void setClearColor(Color color);
+	void clearFrameWithColor();
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;
+	// TODO add other things alongside renderer that could be used alongside for rendering
+	// Like for example a shader manager
 };
 
 } // namespace OGLR
