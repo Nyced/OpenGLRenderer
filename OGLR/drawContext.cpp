@@ -21,10 +21,12 @@ bool DrawContext::setShader(ShaderID shader)
 
 void DrawContext::draw(const std::vector<std::unique_ptr<ObjectI>>& objects)
 {
+	m_engine.drawObjects(objects);
 }
 
 void DrawContext::draw(const Mesh& mesh)
 {
+	m_engine.drawMesh(mesh);
 }
 
 } // namespace OGLR
