@@ -15,7 +15,6 @@
 namespace OGLR
 {
 
-using ShaderID = std::string;
 
 class ObjectI
 {

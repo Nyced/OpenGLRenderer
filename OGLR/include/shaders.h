@@ -7,6 +7,9 @@
 namespace OGLR
 {
 
+using ShaderID = std::string;
+using UniformID = std::string;
+
 class ShaderFile {
 public:
 	ShaderFile(std::filesystem::path path);
