@@ -29,6 +29,8 @@ public:
 	void drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects);
 	void drawScene(const Scene& scene);
 	void drawFrameOnScreen(const Scene& scene);
+
+	void drawMesh(const Mesh& mesh);
 private:
 	Window m_targetWindow;
 	Renderer m_renderer;

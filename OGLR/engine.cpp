@@ -54,4 +54,9 @@ void Engine::drawFrameOnScreen(const Scene& scene)
 	OGLR::Window::pollEvents();
 }
 
+void Engine::drawMesh(const Mesh& mesh)
+{
+	m_renderer.drawMesh(mesh);
+}
+
 } // namespace OGLR
