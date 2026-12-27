@@ -41,8 +41,8 @@ public:
 	void setClearColor(Color color);
 	void clearFrameWithColor();
 private:
-	ShaderManager m_shaderManager;
 	Window m_targetWindow;
+	ShaderManager m_shaderManager;
 	Renderer m_renderer;
 	// TODO add other things alongside renderer that could be used alongside for rendering
 	// Like for example a shader manager

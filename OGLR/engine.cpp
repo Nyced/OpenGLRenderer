@@ -4,8 +4,8 @@
 namespace OGLR{
 
 Engine::Engine(CreateEngineInfo createInfo)
-	: m_shaderManager{ createInfo.createShaderManagerInfo }
-	, m_targetWindow{ createInfo.createWindowInfo }
+	: m_targetWindow{ createInfo.createWindowInfo }
+	, m_shaderManager{ createInfo.createShaderManagerInfo }
 	, m_renderer{ createInfo.createRenderInfo, *m_shaderManager.getShader(createInfo.baseShader)}
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
