@@ -6,18 +6,18 @@ ShaderManager::ShaderManager(CreateShaderManagerInfo info)
 	:m_shaders{info.shaders}
 { }
 
-bool ShaderManager::addShader(ShaderID name, ShaderProgram shader)
+bool ShaderManager::addShader(ShaderID name, ShaderProgram&& shader)
 {
 	if (m_shaders.contains(name))
 		return false;
-	m_shaders[name] = shader;
+	m_shaders.emplace(name, std::move(shader));
 	return true;
 }
 ShaderProgram* ShaderManager::getShader(ShaderID name)
 {
-	if (!m_shaders.contains(name))
+	auto it = m_shaders.find(name);
+	if (it == m_shaders.end())
 		return nullptr;
-
-	return &m_shaders[name];
+	return &it->second;
 }
 } // namespace OGLR
