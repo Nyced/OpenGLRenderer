@@ -28,12 +28,7 @@ int main()
 	OGLR::FragmentShader fragmentShader{ fragmentPath };
 	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
 
-	OGLR::CreateShaderManagerInfo shaderManagerInfo{
-		.shaders = { { "Basic", std::move(shaderProgram) } }
-	};
-
 	OGLR::CreateEngineInfo engineCreateInfo{
-		.createShaderManagerInfo = shaderManagerInfo,
 		.baseShader = "Basic",
 		.createRenderInfo = rendererCreateInfo,
 		.createWindowInfo = windowCreateInfo,
@@ -69,7 +64,6 @@ int main()
 	double pastTime{ glfwGetTime() };
 	double timeSinceSwitch{};
 	bool wrongTriangle{};
-	glUseProgram(shaderProgram.getID());
 	while (!window.getShouldClose())
 	{
 		double currentTime = glfwGetTime();

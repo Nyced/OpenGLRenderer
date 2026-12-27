@@ -2,8 +2,7 @@
 
 namespace OGLR
 {
-ShaderManager::ShaderManager(CreateShaderManagerInfo info)
-	:m_shaders{info.shaders}
+ShaderManager::ShaderManager()
 { }
 
 bool ShaderManager::addShader(ShaderID name, ShaderProgram&& shader)

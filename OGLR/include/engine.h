@@ -13,7 +13,6 @@ class DrawContext;
 
 struct CreateEngineInfo
 {
-	CreateShaderManagerInfo createShaderManagerInfo;
 	ShaderID baseShader{};
 	CreateRendererInfo createRenderInfo;
 	CreateWindowInfo createWindowInfo;
