@@ -38,6 +38,7 @@ int main()
 	OGLR::VertexShader vertexShader{ vertexPath };
 	OGLR::FragmentShader fragmentShader{ fragmentPath };
 	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
+	engine.addShader("Basic", std::move(shaderProgram));
 
 	OGLR::Mesh mesh1{ {
 			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
