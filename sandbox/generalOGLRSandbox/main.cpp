@@ -22,12 +22,6 @@ int main()
 		.viewportHeight = 600
 	};
 
-	auto vertexPath{ shadersPath / "basic.vert" };
-	auto fragmentPath{ shadersPath / "basic.frag" };
-	OGLR::VertexShader vertexShader{ vertexPath };
-	OGLR::FragmentShader fragmentShader{ fragmentPath };
-	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
-
 	OGLR::CreateEngineInfo engineCreateInfo{
 		.baseShader = "Basic",
 		.createRenderInfo = rendererCreateInfo,
@@ -38,6 +32,12 @@ int main()
 	OGLR::Engine engine{ engineCreateInfo };
 	
 	auto& window{ engine.getWindow() };
+
+	auto vertexPath{ shadersPath / "basic.vert" };
+	auto fragmentPath{ shadersPath / "basic.frag" };
+	OGLR::VertexShader vertexShader{ vertexPath };
+	OGLR::FragmentShader fragmentShader{ fragmentPath };
+	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
 
 	OGLR::Mesh mesh1{ {
 			OGLR::Vertex{.position = {-0.5f, -0.5f, +0.0f}},
