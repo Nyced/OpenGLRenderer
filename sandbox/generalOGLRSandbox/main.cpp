@@ -22,7 +22,19 @@ int main()
 		.viewportHeight = 600
 	};
 
+	auto vertexPath{ shadersPath / "basic.vert" };
+	auto fragmentPath{ shadersPath / "basic.frag" };
+	OGLR::VertexShader vertexShader{ vertexPath };
+	OGLR::FragmentShader fragmentShader{ fragmentPath };
+	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
+
+	OGLR::CreateShaderManagerInfo shaderManagerInfo{
+		.shaders = { { "Basic", std::move(shaderProgram) } }
+	};
+
 	OGLR::CreateEngineInfo engineCreateInfo{
+		.createShaderManagerInfo = shaderManagerInfo,
+		.baseShader = "Basic",
 		.createRenderInfo = rendererCreateInfo,
 		.createWindowInfo = windowCreateInfo,
 		.clearColor = OGLR::Color(0.3, 0.2, 0.3, 1.0)
@@ -53,14 +65,6 @@ int main()
 
 	scene1.createObject<OGLR::Entity>(mesh1);
 	scene2.addObject(std::make_unique<OGLR::Entity>(mesh2));
-
-	auto vertexPath{ shadersPath / "basic.vert" };
-	auto fragmentPath{ shadersPath / "basic.frag" };
-	
-	OGLR::VertexShader vertexShader{ vertexPath };
-	OGLR::FragmentShader fragmentShader{ fragmentPath };
-
-	OGLR::ShaderProgram shaderProgram{ vertexShader, fragmentShader };
 
 	double pastTime{ glfwGetTime() };
 	double timeSinceSwitch{};
