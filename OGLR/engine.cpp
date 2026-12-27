@@ -88,7 +88,7 @@ bool Engine::setShader(ShaderID shader)
 	setShaderUniformsBasicData();
 }
 
-bool Engine::setUniform(UniformID uniform, float value)
+void Engine::setUniform(UniformID uniform, float value)
 {
 	auto shader{ m_renderer.getShader() };
 	if (!shader)
@@ -96,7 +96,7 @@ bool Engine::setUniform(UniformID uniform, float value)
 	shader->setUniform(uniform, value);
 }
 
-bool Engine::setUniform(UniformID uniform, int value)
+void Engine::setUniform(UniformID uniform, int value)
 {
 	auto shader{ m_renderer.getShader() };
 	if (!shader)
@@ -104,7 +104,7 @@ bool Engine::setUniform(UniformID uniform, int value)
 	shader->setUniform(uniform, value);
 }
 
-bool Engine::setUniform(UniformID uniform, unsigned int value)
+void Engine::setUniform(UniformID uniform, unsigned int value)
 {
 	auto shader{ m_renderer.getShader() };
 	if (!shader)
@@ -112,7 +112,7 @@ bool Engine::setUniform(UniformID uniform, unsigned int value)
 	shader->setUniform(uniform, value);
 }
 
-bool Engine::setUniform(UniformID uniform, glm::vec3 value)
+void Engine::setUniform(UniformID uniform, glm::vec3 value)
 {
 	auto shader{ m_renderer.getShader() };
 	if (!shader)
@@ -120,7 +120,7 @@ bool Engine::setUniform(UniformID uniform, glm::vec3 value)
 	shader->setUniform(uniform, value);
 }
 
-bool Engine::setUniform(UniformID uniform, float x, float y, float z)
+void Engine::setUniform(UniformID uniform, float x, float y, float z)
 {
 	auto shader{ m_renderer.getShader() };
 	if (!shader)
