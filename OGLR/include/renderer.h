@@ -20,14 +20,14 @@ struct CreateRendererInfo
 class Renderer
 {
 public:
-	Renderer(CreateRendererInfo createInfo, ShaderProgram& shader);
+	Renderer(CreateRendererInfo createInfo);
 	WindowSizeCallback getWindowSizeCallback();
 	void drawMesh(const Mesh& mesh) const;
 
 	void setClearColor(Color color);
 	void clearWithColor();
-	void setShader(ShaderProgram& shader);
-	ShaderProgram& getShader() const;
+	void setShader(ShaderProgram* shader);
+	ShaderProgram* getShader() const;
 private:
 
 	// right now this is setting a global state of all glad
@@ -35,7 +35,7 @@ private:
 	// and sets it whenever it wants to do so. But would it really be an issue? We see later ig
 	void setViewportDimensions(int width, int height);
 
-	ShaderProgram& m_shader;
+	ShaderProgram* m_shader = nullptr;
 };
 
 } // namespace OGLR

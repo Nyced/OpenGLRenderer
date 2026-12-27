@@ -92,6 +92,11 @@ void ShaderProgram::use()
 	glUseProgram(getID());
 }
 
+void ShaderProgram::unbindAllShaders()
+{
+	glUseProgram(0);
+}
+
 bool ShaderProgram::hasUniform(UniformID uniform)
 {
 	use();

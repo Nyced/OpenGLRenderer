@@ -54,6 +54,7 @@ public:
 	unsigned int getID() const;
 
 	void use();
+	static void unbindAllShaders();
 
 	bool hasUniform(UniformID uniform);
 	void setUniform(UniformID uniform, float		value);

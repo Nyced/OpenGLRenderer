@@ -19,8 +19,7 @@ bool initGlad()
 }
 
 
-Renderer::Renderer(CreateRendererInfo createInfo, ShaderProgram& shader)
-	: m_shader{ shader }
+Renderer::Renderer(CreateRendererInfo createInfo)
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
 	if (!initGlad())
@@ -57,13 +56,16 @@ void Renderer::clearWithColor()
 	glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void Renderer::setShader(ShaderProgram& shader)
+void Renderer::setShader(ShaderProgram* shader)
 {
 	m_shader = shader;
-	m_shader.use();
+	if (shader)
+		m_shader->use();
+	else
+		ShaderProgram::unbindAllShaders();
 }
 
-ShaderProgram& Renderer::getShader() const
+ShaderProgram* Renderer::getShader() const
 {
 	return m_shader;
 }
