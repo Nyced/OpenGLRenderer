@@ -5,6 +5,7 @@
 #include "shaders.h"
 #include "renderer.h"
 #include "object.h"
+#include "shaderManager.h"
 
 namespace OGLR {
 
@@ -12,8 +13,10 @@ class DrawContext;
 
 struct CreateEngineInfo
 {
-	CreateRendererInfo createRenderInfo{};
-	CreateWindowInfo createWindowInfo{};
+	CreateShaderManagerInfo createShaderManagerInfo;
+	ShaderID baseShader{};
+	CreateRendererInfo createRenderInfo;
+	CreateWindowInfo createWindowInfo;
 	Color clearColor{};
 };
 
@@ -38,6 +41,7 @@ public:
 	void setClearColor(Color color);
 	void clearFrameWithColor();
 private:
+	ShaderManager m_shaderManager;
 	Window m_targetWindow;
 	Renderer m_renderer;
 	// TODO add other things alongside renderer that could be used alongside for rendering

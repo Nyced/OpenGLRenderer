@@ -12,6 +12,7 @@ struct CreateShaderManagerInfo
 
 class ShaderManager
 {
+public:
 	ShaderManager(CreateShaderManagerInfo info);
 
 	bool addShader(ShaderID name, ShaderProgram shader);
