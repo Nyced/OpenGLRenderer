@@ -95,6 +95,7 @@ bool Engine::setShader(ShaderID shader)
 
 	m_renderer.setShader(shaderProgram);
 	setShaderUniformsBasicData();
+	return true;
 }
 
 void Engine::setUniform(UniformID uniform, float value)
