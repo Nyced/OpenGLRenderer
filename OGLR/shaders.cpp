@@ -1,4 +1,6 @@
 #include "shaders.h"
+#include <glad/glad.h>
+#include <fstream>
 
 namespace OGLR
 {
@@ -83,6 +85,40 @@ ShaderProgram::ShaderProgram(const VertexShader& vertexShader, const FragmentSha
 unsigned int ShaderProgram::getID() const
 {
 	return m_ID;
+}
+
+bool ShaderProgram::hasUniform(UniformID uniform)
+{
+	return getUniformLocation(uniform) != -1;
+}
+
+void ShaderProgram::setUniform(UniformID uniform, float value)
+{
+	glUniform1f(getUniformLocation(uniform), value);
+}
+
+void ShaderProgram::setUniform(UniformID uniform, int value)
+{
+	glUniform1i(getUniformLocation(uniform), value);
+}
+void ShaderProgram::setUniform(UniformID uniform, unsigned int value)
+{
+	glUniform1ui(getUniformLocation(uniform), value);
+}
+
+void ShaderProgram::setUniform(UniformID uniform, glm::vec3 value)
+{
+	glUniform3f(getUniformLocation(uniform), value.x, value.y, value.z);
+}
+
+void ShaderProgram::setUniform(UniformID uniform, float x, float y, float z)
+{
+	setUniform(uniform, glm::vec3(x, y, z));
+}
+
+int ShaderProgram::getUniformLocation(UniformID uniform)
+{
+	return glGetUniformLocation(getID(), uniform.c_str());
 }
 
 unsigned int ShaderProgram::createCompiledProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader)
