@@ -15,13 +15,12 @@ struct CreateRendererInfo
 {
 	int viewportWidth{};
 	int viewportHeight{};
-	ShaderProgram& shader;
 };
 
 class Renderer
 {
 public:
-	Renderer(CreateRendererInfo createInfo);
+	Renderer(CreateRendererInfo createInfo, ShaderProgram& shader);
 	WindowSizeCallback getWindowSizeCallback();
 	void drawMesh(const Mesh& mesh) const;
 

@@ -19,8 +19,8 @@ bool initGlad()
 }
 
 
-Renderer::Renderer(CreateRendererInfo createInfo)
-	: m_shader{createInfo.shader}
+Renderer::Renderer(CreateRendererInfo createInfo, ShaderProgram& shader)
+	: m_shader{ shader }
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
 	if (!initGlad())
