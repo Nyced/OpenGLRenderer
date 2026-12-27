@@ -1,8 +1,6 @@
 #pragma once
-#include <glad/glad.h>
-#include <iostream>
-#include <fstream>
 #include <filesystem>
+#include <glm/glm.hpp>
 
 namespace OGLR
 {
@@ -54,7 +52,18 @@ class ShaderProgram {
 public:
 	ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
 	unsigned int getID() const;
+
+	void use();
+	static void unbindAllShaders();
+
+	bool hasUniform(UniformID uniform);
+	void setUniform(UniformID uniform, float		value);
+	void setUniform(UniformID uniform, int			value);
+	void setUniform(UniformID uniform, unsigned int	value);
+	void setUniform(UniformID uniform, glm::vec3	value);
+	void setUniform(UniformID uniform, float x, float y, float z);
 private:
+	int getUniformLocation(UniformID uniform);
 	[[nodiscard("Function to generate shader program was called, but the ID of the shader program was not used")]]
 	static unsigned int createCompiledProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
 	unsigned int m_ID{};

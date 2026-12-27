@@ -56,4 +56,18 @@ void Renderer::clearWithColor()
 	glClear(GL_COLOR_BUFFER_BIT);
 }
 
+void Renderer::setShader(ShaderProgram* shader)
+{
+	m_shader = shader;
+	if (shader)
+		m_shader->use();
+	else
+		ShaderProgram::unbindAllShaders();
+}
+
+ShaderProgram* Renderer::getShader() const
+{
+	return m_shader;
+}
+
 } // namespace OGLR

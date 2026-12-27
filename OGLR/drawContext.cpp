@@ -9,14 +9,37 @@ DrawContext::DrawContext(Engine& engine)
 
 bool DrawContext::hasShader(ShaderID shader)
 {
-	// TODO implement me
-	return false;
+	return m_engine.hasShader(shader);
 }
 
 bool DrawContext::setShader(ShaderID shader)
 {
-	// TODO implement me
-	return false;
+	return m_engine.setShader(shader);
+}
+
+void DrawContext::setUniform(UniformID uniform, float value)
+{
+	m_engine.setUniform(uniform, value);
+}
+
+void DrawContext::setUniform(UniformID uniform, int value)
+{
+	m_engine.setUniform(uniform, value);
+}
+
+void DrawContext::setUniform(UniformID uniform, unsigned int value)
+{
+	m_engine.setUniform(uniform, value);
+}
+
+void DrawContext::setUniform(UniformID uniform, glm::vec3 value)
+{
+	m_engine.setUniform(uniform, value);
+}
+
+void DrawContext::setUniform(UniformID uniform, float x, float y, float z)
+{
+	m_engine.setUniform(uniform, x, y, z);
 }
 
 void DrawContext::draw(const std::vector<std::unique_ptr<ObjectI>>& objects)
