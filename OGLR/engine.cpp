@@ -78,6 +78,15 @@ void Engine::clearFrameWithColor()
 	m_renderer.clearWithColor();
 }
 
+bool Engine::hasShader(ShaderID shader)
+{
+	auto shaderProgram{ m_shaderManager.getShader(shader) };
+	if (shaderProgram == nullptr)
+		return false;
+	else
+		return true;
+}
+
 bool Engine::setShader(ShaderID shader)
 {
 	auto shaderProgram{ m_shaderManager.getShader(shader) };

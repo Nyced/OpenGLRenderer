@@ -40,6 +40,7 @@ public:
 	void setClearColor(Color color);
 	void clearFrameWithColor();
 
+	bool hasShader(ShaderID shader);
 	bool setShader(ShaderID shader);
 	void setUniform(UniformID uniform, float		value);
 	void setUniform(UniformID uniform, int			value);
