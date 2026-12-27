@@ -7,6 +7,7 @@ Engine::Engine(CreateEngineInfo createInfo)
 	: m_targetWindow{ createInfo.createWindowInfo }
 	, m_shaderManager{}
 	, m_renderer{ createInfo.createRenderInfo }
+	, m_baseShaderID{createInfo.baseShader}
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
 	if (!initGlad())
@@ -36,6 +37,10 @@ DrawContext Engine::getContext()
 void Engine::drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects)
 {
 	DrawContext context{ getContext() };
+	auto baseShader{ m_shaderManager.getShader(m_baseShaderID) };
+	if (baseShader == nullptr)
+		throw std::runtime_error("Tried drawing, but no fitting shader for base shader was found!");
+
 	for (const auto& objectPtr : objects)
 	{
 		objectPtr.get()->draw(context);
@@ -79,6 +84,11 @@ bool Engine::setShader(ShaderID shader)
 		return false;
 
 	m_renderer.setShader(shaderProgram);
+}
+
+bool Engine::addShader(ShaderID ID, ShaderProgram&& shader)
+{
+	return m_shaderManager.addShader(ID, std::move(shader));
 }
 
 } // namespace OGLR
