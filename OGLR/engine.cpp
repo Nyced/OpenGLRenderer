@@ -85,11 +85,22 @@ bool Engine::setShader(ShaderID shader)
 		return false;
 
 	m_renderer.setShader(shaderProgram);
+	setShaderUniformsBasicData();
 }
 
 bool Engine::addShader(ShaderID ID, ShaderProgram&& shader)
 {
 	return m_shaderManager.addShader(ID, std::move(shader));
+}
+
+void Engine::setShaderUniformsBasicData()
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+
+	if (shader->hasUniform("time"))
+		shader->setUniform("time", static_cast<float>(glfwGetTime()));
 }
 
 } // namespace OGLR

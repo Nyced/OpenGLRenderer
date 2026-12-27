@@ -43,6 +43,7 @@ public:
 	bool setShader(ShaderID shader);
 	bool addShader(ShaderID ID, ShaderProgram&& shader);
 private:
+	void setShaderUniformsBasicData();
 	Window m_targetWindow;
 	ShaderManager m_shaderManager;
 	Renderer m_renderer;
