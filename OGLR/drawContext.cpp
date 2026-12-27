@@ -9,14 +9,12 @@ DrawContext::DrawContext(Engine& engine)
 
 bool DrawContext::hasShader(ShaderID shader)
 {
-	// TODO implement me
-	return false;
+	return m_engine.hasShader(shader);
 }
 
 bool DrawContext::setShader(ShaderID shader)
 {
-	// TODO implement me
-	return false;
+	return m_engine.setShader(shader);
 }
 
 void DrawContext::setUniform(UniformID uniform, float value)
