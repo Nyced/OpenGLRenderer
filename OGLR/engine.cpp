@@ -43,6 +43,7 @@ void Engine::drawObjects(const std::vector<std::unique_ptr<ObjectI>>& objects)
 
 	for (const auto& objectPtr : objects)
 	{
+		setShader(m_baseShaderID);
 		objectPtr.get()->draw(context);
 	}
 }
