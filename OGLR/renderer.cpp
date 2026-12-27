@@ -20,6 +20,7 @@ bool initGlad()
 
 
 Renderer::Renderer(CreateRendererInfo createInfo)
+	: m_shader{createInfo.shader}
 {
 	// if glad fails to initialize then there is some problem upstream with the glad itself, nothing this class could fix about it
 	if (!initGlad())
@@ -54,6 +55,16 @@ void Renderer::setClearColor(Color color)
 void Renderer::clearWithColor()
 {
 	glClear(GL_COLOR_BUFFER_BIT);
+}
+
+void Renderer::setShader(ShaderProgram& shader)
+{
+	m_shader = shader;
+}
+
+ShaderProgram& Renderer::getShader() const
+{
+	return m_shader;
 }
 
 } // namespace OGLR
