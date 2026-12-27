@@ -72,4 +72,13 @@ void Engine::clearFrameWithColor()
 	m_renderer.clearWithColor();
 }
 
+bool Engine::setShader(ShaderID shader)
+{
+	auto shaderProgram{ m_shaderManager.getShader(shader) };
+	if (shaderProgram == nullptr)
+		return false;
+
+	m_renderer.setShader(shaderProgram);
+}
+
 } // namespace OGLR

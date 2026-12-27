@@ -39,6 +39,8 @@ public:
 
 	void setClearColor(Color color);
 	void clearFrameWithColor();
+
+	bool setShader(ShaderID shader);
 private:
 	Window m_targetWindow;
 	ShaderManager m_shaderManager;
