@@ -16,10 +16,12 @@ public:
 	bool hasShader(ShaderID shader);
 	bool setShader(ShaderID shader);
 
-	template <typename T>
-	bool setUniform(ShaderID shader, UniformID uniform, const T& value);
-	template <typename T>
-	bool setUniform(UniformID uniform, const T& value);
+	bool setShader(ShaderID shader);
+	bool setUniform(UniformID uniform, float		value);
+	bool setUniform(UniformID uniform, int			value);
+	bool setUniform(UniformID uniform, unsigned int value);
+	bool setUniform(UniformID uniform, glm::vec3	value);
+	bool setUniform(UniformID uniform, float x, float y, float z);
 
 	void draw(const std::vector<std::unique_ptr<ObjectI>>& objects);
 	void draw(const Mesh& mesh);
@@ -27,19 +29,5 @@ public:
 private:
 	Engine& m_engine;
 };
-
-template<typename T>
-bool DrawContext::setUniform(ShaderID shader, UniformID uniform, const T& value)
-{
-	// TODO implement me
-	return false;
-}
-
-template<typename T>
-bool DrawContext::setUniform(UniformID uniform, const T& value)
-{
-	// TODO implement me
-	return false;
-}
 
 } // namespace OGLR
