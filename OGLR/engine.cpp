@@ -88,6 +88,46 @@ bool Engine::setShader(ShaderID shader)
 	setShaderUniformsBasicData();
 }
 
+bool Engine::setUniform(UniformID uniform, float value)
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+	shader->setUniform(uniform, value);
+}
+
+bool Engine::setUniform(UniformID uniform, int value)
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+	shader->setUniform(uniform, value);
+}
+
+bool Engine::setUniform(UniformID uniform, unsigned int value)
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+	shader->setUniform(uniform, value);
+}
+
+bool Engine::setUniform(UniformID uniform, glm::vec3 value)
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+	shader->setUniform(uniform, value);
+}
+
+bool Engine::setUniform(UniformID uniform, float x, float y, float z)
+{
+	auto shader{ m_renderer.getShader() };
+	if (!shader)
+		return;
+	shader->setUniform(uniform, x, y, z);
+}
+
 bool Engine::addShader(ShaderID ID, ShaderProgram&& shader)
 {
 	return m_shaderManager.addShader(ID, std::move(shader));
