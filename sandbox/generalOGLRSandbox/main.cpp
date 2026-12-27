@@ -1,12 +1,6 @@
 #include "engine.h"
 #include "drawContext.h"
 
-#ifdef _WIN32
-const auto shadersPath{ std::filesystem::path{"C:/"} / "Users" / "Nikita" / "source" / "repos" / "OpenGLRenderer" / "shaders" };
-#elif __linux__
-const auto shadersPath{ std::filesystem::path{"/"} / "home" / "nikita" / "Dev" / "repos" / "OpenGLRenderer" / "shaders"};
-#endif
-
 class FancyEntity : public OGLR::Entity
 {
 public:
@@ -46,6 +40,8 @@ int main()
 	OGLR::Engine engine{ engineCreateInfo };
 	
 	auto& window{ engine.getWindow() };
+
+	const auto shadersPath{ std::filesystem::path{ SHADERS_DIR } };
 
 	auto vertexPath{ shadersPath / "basic.vert" };
 	auto fragmentPath{ shadersPath / "basic.frag" };

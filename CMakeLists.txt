@@ -52,3 +52,7 @@ add_executable(generalSandbox sandbox/generalOGLRSandbox/main.cpp)
 
 target_link_libraries(generalSandbox PRIVATE OGLR)
 target_link_libraries(generalSandbox PRIVATE GLFWWindow)
+
+target_compile_definitions(generalSandbox PRIVATE
+    SHADERS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders"
+)
