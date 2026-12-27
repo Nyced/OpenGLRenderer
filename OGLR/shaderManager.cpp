@@ -2,8 +2,8 @@
 
 namespace OGLR
 {
-ShaderManager::ShaderManager(std::unordered_map<ShaderID, ShaderProgram> shaders)
-	:m_shaders{shaders}
+ShaderManager::ShaderManager(CreateShaderManagerInfo info)
+	:m_shaders{info.shaders}
 { }
 
 bool ShaderManager::addShader(ShaderID name, ShaderProgram shader)

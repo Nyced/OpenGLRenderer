@@ -5,9 +5,14 @@
 namespace OGLR
 {
 
+struct CreateShaderManagerInfo
+{
+	std::unordered_map<ShaderID, ShaderProgram> shaders;
+};
+
 class ShaderManager
 {
-	ShaderManager(std::unordered_map<ShaderID, ShaderProgram> shaders);
+	ShaderManager(CreateShaderManagerInfo info);
 
 	bool addShader(ShaderID name, ShaderProgram shader);
 	ShaderProgram* getShader(ShaderID name);
