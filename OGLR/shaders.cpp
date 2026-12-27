@@ -87,27 +87,37 @@ unsigned int ShaderProgram::getID() const
 	return m_ID;
 }
 
+void ShaderProgram::use()
+{
+	glUseProgram(getID());
+}
+
 bool ShaderProgram::hasUniform(UniformID uniform)
 {
+	use();
 	return getUniformLocation(uniform) != -1;
 }
 
 void ShaderProgram::setUniform(UniformID uniform, float value)
 {
+	use();
 	glUniform1f(getUniformLocation(uniform), value);
 }
 
 void ShaderProgram::setUniform(UniformID uniform, int value)
 {
+	use();
 	glUniform1i(getUniformLocation(uniform), value);
 }
 void ShaderProgram::setUniform(UniformID uniform, unsigned int value)
 {
+	use();
 	glUniform1ui(getUniformLocation(uniform), value);
 }
 
 void ShaderProgram::setUniform(UniformID uniform, glm::vec3 value)
 {
+	use();
 	glUniform3f(getUniformLocation(uniform), value.x, value.y, value.z);
 }
 
@@ -118,6 +128,7 @@ void ShaderProgram::setUniform(UniformID uniform, float x, float y, float z)
 
 int ShaderProgram::getUniformLocation(UniformID uniform)
 {
+	use();
 	return glGetUniformLocation(getID(), uniform.c_str());
 }
 

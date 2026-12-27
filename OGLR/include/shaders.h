@@ -53,6 +53,8 @@ public:
 	ShaderProgram(const VertexShader& vertexShader, const FragmentShader& fragmentShader);
 	unsigned int getID() const;
 
+	void use();
+
 	bool hasUniform(UniformID uniform);
 	void setUniform(UniformID uniform, float		value);
 	void setUniform(UniformID uniform, int			value);

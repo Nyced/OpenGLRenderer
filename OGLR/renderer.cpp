@@ -60,6 +60,7 @@ void Renderer::clearWithColor()
 void Renderer::setShader(ShaderProgram& shader)
 {
 	m_shader = shader;
+	m_shader.use();
 }
 
 ShaderProgram& Renderer::getShader() const
